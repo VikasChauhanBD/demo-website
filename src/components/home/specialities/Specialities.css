@@ -1,0 +1,233 @@
+.specialities-section {
+  width: 100%;
+  padding: 48px 0;
+}
+
+.specialities-container {
+  width: 80%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.specialities-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.specialities-heading {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #262c63;
+}
+
+.specialities-nav {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.specialities-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #262c63;
+  background: #ffffff;
+  color: #262c63;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.specialities-nav-btn:hover:not(:disabled) {
+  background: #262c63;
+  color: #ffffff;
+}
+
+.specialities-nav-btn:focus-visible {
+  outline: 3px solid #92bbf8;
+  outline-offset: 2px;
+}
+
+.specialities-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.specialities-nav-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.specialities-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 0;
+}
+
+.specialities-track::-webkit-scrollbar {
+  display: none;
+}
+
+.specialities-card {
+  position: relative;
+  flex: 0 0 calc((100% - 60px) / 4);
+  min-height: 373px;
+  border-radius: 28px;
+  padding: 32px 32px 32px 32px;
+
+  overflow: hidden;
+  scroll-snap-align: start;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #262c63;
+}
+
+.specialities-card:focus-visible {
+  outline: 3px solid #262c63;
+  outline-offset: 3px;
+}
+
+.specialities-card-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #262c63;
+  max-width: 85%;
+}
+
+.specialities-card-image {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 62%;
+  max-height: 58%;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.55;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.specialities-card-arrow {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #262c63;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.specialities-card:hover .specialities-card-arrow {
+  transform: translateX(4px);
+}
+
+.specialities-card-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.specialities-dots {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.specialities-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #c9cce0;
+  cursor: pointer;
+}
+
+.specialities-dot-active {
+  background: #262c63;
+  width: 22px;
+  border-radius: 8px;
+}
+
+/* ---------------------------------- Responsive ------------------------- */
+
+@media (max-width: 1440px) {
+  .specialities-container {
+    width: 100%;
+  }
+}
+
+/* @media (max-width: 1100px) {
+  .specialities-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
+} */
+
+@media (max-width: 900px) {
+  .specialities-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+    min-height: 340px;
+  }
+
+  .specialities-heading {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 500px) {
+  .specialities-card {
+    flex: 0 0 82%;
+    min-height: 320px;
+    padding: 26px;
+  }
+
+  .specialities-card-title {
+    font-size: 23px;
+  }
+
+  .specialities-nav {
+    display: none;
+  }
+
+  .specialities-dots {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specialities-track {
+    scroll-behavior: auto;
+  }
+
+  .specialities-card-arrow,
+  .specialities-nav-btn {
+    transition: none;
+  }
+}
