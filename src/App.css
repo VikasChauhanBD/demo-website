@@ -1,6 +1,14 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/images/portfolio/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 :root {
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
     "Noto Color Emoji", sans-serif;
 }
@@ -22,6 +30,13 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   overflow-y: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 /* .heading{
@@ -67,3 +82,547 @@ body {
 Secondary - #e1dace 
 text - #222222
 cta - #ff9b6b */
+
+.portfolio-shell {
+  width: min(100% - 2 * clamp(1.25rem, 6vw, 7rem), 90rem);
+  margin-inline: auto;
+}
+
+.portfolio-label {
+  margin-bottom: 1.25rem;
+  color: #775724;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.portfolio-title {
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  font-weight: 750;
+  line-height: 0.99;
+  letter-spacing: -0.073em;
+  text-wrap: balance;
+}
+
+.portfolio-intro {
+  max-width: 52ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.portfolio-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 2rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.portfolio-button:hover {
+  border-color: #897044;
+  background: #897044;
+  color: #fff;
+}
+
+.portfolio-button:focus-visible,
+.portfolio-text-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.portfolio-meet {
+  padding-block: clamp(4.5rem, 9vw, 10rem);
+  background: #f7f3eb;
+  color: #121b28;
+}
+
+.portfolio-meet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7.5vw, 8rem);
+}
+
+.portfolio-meet-photo {
+  position: relative;
+  isolation: isolate;
+  margin: 0 clamp(0.75rem, 2vw, 1.75rem) clamp(0.75rem, 2vw, 1.75rem) 0;
+}
+
+.portfolio-meet-photo::before {
+  position: absolute;
+  z-index: -1;
+  inset: 11% calc(-1 * clamp(0.75rem, 2vw, 1.75rem)) calc(-1 * clamp(0.75rem, 2vw, 1.75rem)) 14%;
+  border: 1px solid #aa8d58;
+  content: "";
+}
+
+.portfolio-meet-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 47% bottom;
+}
+
+.portfolio-meet .portfolio-title {
+  font-size: clamp(2.5rem, 4.3vw, 5.25rem);
+}
+
+.portfolio-roles {
+  margin-top: 1.75rem;
+}
+
+.portfolio-roles > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.75fr) minmax(0, 1fr);
+  gap: 0.5rem 1.125rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid #d4caBA;
+}
+
+.portfolio-roles dt {
+  font-weight: 800;
+}
+
+.portfolio-roles dd {
+  color: #494d56;
+  line-height: 1.55;
+}
+
+.portfolio-practice {
+  padding-block: clamp(4rem, 8vw, 9rem);
+  background: #101925;
+  color: #f8f4ed;
+}
+
+.portfolio-practice-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+.portfolio-practice .portfolio-label {
+  color: #e0bc81;
+}
+
+.portfolio-practice .portfolio-intro {
+  color: #c9d0d9;
+}
+
+.portfolio-practice .portfolio-button:hover {
+  border-color: #e0bc81;
+  background: #e0bc81;
+  color: #101925;
+}
+
+.portfolio-practice-photo {
+  padding: clamp(1rem, 3vw, 2.75rem);
+  border: 1px solid #3b4654;
+  background: #182433;
+}
+
+.portfolio-practice-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portfolio-practice-photo figcaption {
+  margin-top: 1rem;
+  color: #c9d0d9;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.portfolio-projects {
+  padding-block: clamp(4rem, 8vw, 9rem);
+  background: #f7f3eb;
+  color: #121b28;
+}
+
+.portfolio-projects-heading {
+  max-width: 58rem;
+  margin-bottom: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.portfolio-projects-heading .portfolio-title {
+  font-size: clamp(1.75rem, 2.6vw, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.portfolio-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.25vw, 2.25rem);
+}
+
+.portfolio-project {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #16283b20;
+  border-radius: 0.65rem;
+  background: #fffaf3;
+}
+
+.portfolio-project--clinic {
+  grid-column: 1 / -1;
+  background: #122131;
+  color: #faf7ee;
+}
+
+.portfolio-project-image {
+  display: grid;
+  height: clamp(12rem, 23vw, 22rem);
+  overflow: hidden;
+  background: #e1e7ea;
+}
+
+.portfolio-project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.portfolio-project:hover .portfolio-project-image img {
+  transform: scale(1.04);
+}
+
+.portfolio-project--clinic .portfolio-project-image {
+  background: #223648;
+}
+
+.portfolio-project--econceptual .portfolio-project-image { background: #e0e9f0; }
+.portfolio-project--corebtr .portfolio-project-image { background: #e9e4f0; }
+.portfolio-project--pharma .portfolio-project-image { background: #f1e5de; }
+
+.portfolio-project--clinic .portfolio-project-image img,
+.portfolio-project--econceptual .portfolio-project-image img,
+.portfolio-project--corebtr .portfolio-project-image img,
+.portfolio-project--pharma .portfolio-project-image img {
+  object-fit: contain;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.portfolio-project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: clamp(1.2rem, 2.75vw, 2.75rem);
+}
+
+.portfolio-project-logo {
+  width: auto;
+  max-width: min(9rem, 100%);
+  height: 2.6rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.portfolio-project--clinic .portfolio-project-logo {
+  height: 3.25rem;
+  padding: 0.35rem;
+  border-radius: 0.25rem;
+  background: #f8f6ef;
+}
+
+.portfolio-project h3 {
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.portfolio-project--clinic h3 {
+  max-width: 25ch;
+  font-size: clamp(1.4rem, 2.05vw, 1.875rem);
+}
+
+.portfolio-project p {
+  flex: 1;
+  max-width: 51ch;
+  color: #474d57;
+  line-height: 1.6;
+}
+
+.portfolio-project--clinic p {
+  flex: none;
+  color: #d5dce4;
+}
+
+.portfolio-project-link {
+  min-height: 44px;
+  margin-top: 0.35rem;
+}
+
+.portfolio-project--clinic .portfolio-project-link {
+  margin-top: 0.85rem;
+  border-color: #e9c88e;
+  color: #e9c88e;
+}
+
+.portfolio-project--clinic .portfolio-project-link:hover {
+  background: #e9c88e;
+  color: #122131;
+}
+
+@media (min-width: 850px) {
+  .portfolio-project--clinic {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .portfolio-project--clinic .portfolio-project-image {
+    height: 100%;
+    min-height: 26rem;
+  }
+
+  .portfolio-project--clinic .portfolio-project-image img {
+    max-height: 34rem;
+  }
+
+  .portfolio-project--clinic .portfolio-project-copy {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1050px) {
+  .portfolio-project-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .portfolio-project--odd,
+  .portfolio-project--experience {
+    grid-column: span 3;
+  }
+
+  .portfolio-project--econceptual,
+  .portfolio-project--corebtr,
+  .portfolio-project--pharma {
+    grid-column: span 2;
+  }
+}
+
+.portfolio-text-link {
+  margin-top: 0.5rem;
+  color: #121b28;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-decoration-color: #927141;
+  text-underline-offset: 0.35em;
+}
+
+.portfolio-text-link:hover {
+  color: #775724;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-reveal {
+      animation: portfolio-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes portfolio-reveal {
+  from { opacity: 0.65; transform: translateY(1.125rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 850px) {
+  .portfolio-meet-grid,
+  .portfolio-practice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-meet-photo {
+    max-width: 38rem;
+  }
+
+  .portfolio-meet-photo img {
+    aspect-ratio: 1;
+  }
+
+  .portfolio-practice-photo {
+    width: min(100%, 35rem);
+    justify-self: end;
+  }
+
+}
+
+@media (max-width: 550px) {
+  .portfolio-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  .portfolio-roles > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-button,
+  .portfolio-project-image img {
+    transition: none;
+  }
+
+  .portfolio-project:hover .portfolio-project-image img {
+    transform: none;
+  }
+}
+
+.navbar2-container {
+  border-bottom: 1px solid #dfd3bd;
+  background: #faf6ee;
+  color: #182433;
+}
+
+.navbar2-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2vw, 2rem);
+  width: min(100% - 2 * clamp(0.75rem, 5vw, 6rem), 104rem);
+  min-height: clamp(4rem, 6vw, 5.25rem);
+  margin-inline: auto;
+  padding-block: 0.5rem;
+}
+
+.navbar2-brand,
+.navbar2-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar2-brand {
+  display: inline-grid;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+.navbar2-brand img {
+  display: block;
+  width: auto;
+  height: clamp(3.25rem, 4.5vw, 4rem);
+  border-radius: 0.35rem;
+}
+
+.navbar2-links {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0.2rem;
+  border: 1px solid #d9c9af;
+  border-radius: 100px;
+  background: #f1e9db;
+}
+
+.navbar2-links a {
+  display: inline-grid;
+  min-height: 44px;
+  place-items: center;
+  padding-inline: clamp(0.6rem, 1.15vw, 1.25rem);
+  border-radius: inherit;
+  font-size: clamp(0.8125rem, 1.15vw, 0.95rem);
+  font-weight: 750;
+}
+
+.navbar2-links a:hover {
+  background: #e7d9c0;
+}
+
+.navbar2-links a[aria-current="page"] {
+  background: #182433;
+  color: #faf6ee;
+}
+
+.navbar2-container a:focus-visible {
+  outline: 2px solid #775724;
+  outline-offset: 3px;
+}
+
+.navbar2-toggle {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .navbar2-inner {
+    flex-wrap: wrap;
+  }
+
+  .navbar2-toggle {
+    display: inline-grid;
+    min-height: 44px;
+    place-items: center;
+    padding-inline: 1rem;
+    border: 1px solid #d9c9af;
+    border-radius: 100px;
+    background: #f1e9db;
+    color: #182433;
+    font-size: 0.875rem;
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .navbar2-toggle:focus-visible {
+    outline: 2px solid #775724;
+    outline-offset: 3px;
+  }
+
+  .navbar2-links {
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    border-radius: 0.75rem;
+  }
+
+  .navbar2-links[data-open="true"] {
+    display: flex;
+  }
+
+  .navbar2-links a {
+    justify-items: start;
+  }
+}
+
+.coming-soon-page {
+  display: grid;
+  min-height: min(26rem, 55svh);
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.25rem;
+  background: #faf6ee;
+  color: #182433;
+  text-align: center;
+}
+
+.coming-soon-page h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.coming-soon-page p {
+  color: #775724;
+  font-weight: 750;
+}

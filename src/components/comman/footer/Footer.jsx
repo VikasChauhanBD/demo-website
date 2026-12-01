@@ -1,201 +1,63 @@
-import React, { useEffect, useRef } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import {
-  FaInstagram,
-  FaFacebookF,
-  FaYoutube,
-  FaWhatsapp,
-} from "react-icons/fa";
-import gsap from "gsap";
+import { Link } from "react-router-dom";
+import { projects } from "../../../data/projects";
 import "./Footer.css";
 
-function Footer() {
-  const footerRef = useRef(null);
-  const location = useLocation();
+const socialLinks = [
+  ["Instagram", "https://www.instagram.com/apurv.mehra/"],
+  ["YouTube", "https://www.youtube.com/channel/UCGwlKO8kzkcc6Bt1u-wsppQ"],
+  ["LinkedIn", "https://www.linkedin.com/in/dr-apurv-mehra-22998917a/"],
+  ["Facebook", "https://www.facebook.com/drapurvmehra/"],
+];
 
-  const isPlansPage =
-    location.pathname === "/course/neet-pg/plans" ||
-    location.pathname === "/course/fmge/plans";
-
-  const isBooksPage =
-    location.pathname === "/course/neet-pg/books" ||
-    location.pathname === "/course/fmge/books";
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
-      tl.from(
-        ".footer-title",
-        {
-          y: 60,
-          opacity: 0,
-          duration: 1,
-          ease: "power4.out",
-        },
-        "-=0.45",
-      )
-        .from(
-          ".footer-content-item",
-          {
-            y: 30,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: "power3.out",
-          },
-          "-=0.5",
-        )
-        .from(
-          ".footer-line",
-          {
-            scaleX: 0,
-            transformOrigin: "left",
-            duration: 0.8,
-            ease: "power3.out",
-          },
-          "-=0.4",
-        );
-    }, footerRef);
-    return () => ctx.revert();
-  }, []);
+export default function Footer({ pages }) {
+  const publishedPaths = new Set(pages.filter(({ published }) => published).map(({ path }) => path));
+  const visibleProjects = projects.filter(({ to }) => publishedPaths.has(to.split("#")[0]));
 
   return (
-    <footer className="footer-section" ref={footerRef}>
-      <div className="footer-container">
-        <div className="footer-hero">
-          <h2 className="footer-title">
-            {isPlansPage ? (
-              <>
-                YOUR NEXT STEP
-                <br />
-                <span>STARTS HERE.</span>
-              </>
-            ) : isBooksPage ? (
-              <>
-                TURN KNOWLEDGE
-                <br />
-                <span>INTO CONFIDENCE.</span>
-              </>
-            ) : (
-              <>
-                LEARN PHARMACOLOGY.
-                <br />
-                <span>THE GRG WAY.</span>
-              </>
-            )}
-          </h2>
-        </div>
-
-        <div className="footer-main">
-          <div className="footer-brand footer-content-item">
-            <div className="footer-logo-section">
-              <NavLink to="/" className="footer-logo">
-                <img
-                  src="https://cdn.dribbble.com/userupload/49243456/file/6a33c9e10c12af9bd7e77302ab6f4c10.png"
-                  alt="GRG Logo"
-                />
-              </NavLink>
-              <div className="footer-logo-text">
-                <h4>Pharmacology by Dr. GRG</h4>
-                <h6>NEETPG | INICET | FMGE</h6>
-                <h5>Powered by eConceptual</h5>
-              </div>
-            </div>
-
-            <div className="footer-contact-tabs" aria-label="Contact options">
-              <a className="footer-contact" href="tel:+918130036942">
-                <span>Contact Us</span>
-              </a>
-            </div>
-
-            <div className="footer-social">
-              <span>FOLLOW GRG SIR</span>
-              <div className="footer-social-links">
-                <a
-                  href="https://www.instagram.com/pharmacologybydrgrg/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                >
-                  <FaInstagram />
-                </a>
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                >
-                  <FaFacebookF />
-                </a>
-                <a
-                  href="https://www.youtube.com/@DrGobindRaiGarg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                >
-                  <FaYoutube />
-                </a>
-              </div>
-            </div>
+    <footer className="personal-footer">
+      <div className="personal-footer-inner">
+        <div className="personal-footer-grid" data-project-links={visibleProjects.length > 0}>
+          <div className="personal-footer-intro">
+            <Link className="personal-footer-name" to="/">Dr. Apurv Mehra</Link>
+            <p>Orthopedic and robotic joint replacement surgeon, medical educator and author.</p>
+            <ul className="personal-footer-social" aria-label="Social media">
+              {socialLinks.map(([name, url]) => <li key={name}><a href={url}>{name}</a></li>)}
+            </ul>
           </div>
 
-          <div className="footer-links footer-content-item">
-            <div className="footer-column">
-              <h3>NEET PG</h3>
-              <NavLink to="/course/neet-pg">Home</NavLink>
-              <NavLink to="/about">About Dr. GRG</NavLink>
-              <NavLink to="/course/neet-pg/plans">Plans</NavLink>
-              <NavLink to="/course/neet-pg/books">Books</NavLink>
-            </div>
+          <nav aria-label="Footer navigation">
+            <h2>Explore</h2>
+            <ul>
+              {pages.map(({ path, label }) => (
+                <li key={path}><Link to={path}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
 
-            <div className="footer-column">
-              <h3>FMGE</h3>
-              <NavLink to="/course/fmge">Home</NavLink>
-              <NavLink to="/about">About Dr. GRG</NavLink>
-              <NavLink to="/course/fmge/plans">Plans</NavLink>
-              <NavLink to="/course/fmge/books">Books</NavLink>
-            </div>
+          {visibleProjects.length > 0 && (
+            <nav aria-label="Project links">
+              <h2>Projects</h2>
+              <ul>
+                {visibleProjects.map(({ id, name, shortName, to }) => (
+                  <li key={id}><Link to={to}>{shortName ?? name}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
-            <div className="footer-column">
-              <h3>Policies</h3>
-              <NavLink to="/privacy-policy">Privacy Policy</NavLink>
-              <NavLink to="/terms">Terms & Conditions</NavLink>
-              <NavLink to="/cancellation-refund">Cancellation & Refund</NavLink>
-              <NavLink to="/shipping-delivery">Shipping & Delivery</NavLink>
-              <NavLink to="/device-policy">Device Policy</NavLink>
-            </div>
-          </div>
-        </div>
-
-        <div className="footer-line"></div>
-
-        <div className="footer-bottom footer-content-item">
           <div>
-            <p>
-              &copy; {new Date().getFullYear()} Pharmacology by Dr. GRG. Unit of
-              Conceptual Physiotherapy Pvt.Ltd. Powered by eConceptual
-              <br />
-              All Rights Reserved. Designed & Managed By:{" "}
-              <NavLink to="https://believersdestination.com/" target="_blank">
-                Believers Destination Pvt Ltd
-              </NavLink>
-            </p>
+            <h2>Contact</h2>
+            <address>
+              Vidya Jeevan Orthopedics Centre<br />
+              28 Vigyan Vihar, Surajmal Vihar<br />
+              Delhi 110092, India
+            </address>
+            <a className="personal-footer-contact" href="https://linktr.ee/drapurvmehra">Consultations &amp; appointments</a>
           </div>
-          <div className="footer-bottom-right"></div>
         </div>
-      </div>
 
-      <a
-        href="https://wa.me/918130036944"
-        className="footer-whatsapp-floating"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
-      >
-        <FaWhatsapp aria-hidden="true" />
-      </a>
+        <p className="personal-footer-copyright">© {new Date().getFullYear()} Dr. Apurv Mehra. All rights reserved.</p>
+      </div>
     </footer>
   );
 }
-
-export default Footer;

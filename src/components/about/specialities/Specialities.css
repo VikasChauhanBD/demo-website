@@ -1,0 +1,210 @@
+.about-specialities {
+  padding-block: clamp(3rem, 5vw, 6rem);
+  background: #fff;
+  color: #25295b;
+}
+
+.about-specialities-heading {
+  max-width: 72rem;
+  margin: 0 auto clamp(1.75rem, 3vw, 3rem);
+  text-align: center;
+}
+
+.about-specialities-heading h2 {
+  font-size: clamp(1.5rem, 2.15vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.about-specialities-heading p {
+  max-width: 75ch;
+  margin: 0.9rem auto 0;
+  color: #425064;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.about-specialities-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.about-specialities-carousel-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #25295b;
+  border-radius: 50%;
+  background: #fff;
+  color: #25295b;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.about-specialities-carousel-controls button:hover:not(:disabled) {
+  background: #25295b;
+  color: #fff;
+}
+
+.about-specialities-carousel-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.about-specialities-carousel-controls button:focus-visible {
+  outline: 2px solid #25295b;
+  outline-offset: 3px;
+}
+
+.about-specialities-track {
+  --card-gap: clamp(0.75rem, 1vw, 1rem);
+  --card-width: calc((100% - 3 * var(--card-gap)) / 4);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-width);
+  gap: var(--card-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #a1a3bc transparent;
+  padding-bottom: 0.65rem;
+  list-style: none;
+}
+
+.about-specialities-track > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-specialities-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.about-treatment {
+  --treatment-surface: #f5dc69;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  min-height: clamp(19rem, 24vw, 25rem);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 2.7vw, 3.2rem) clamp(1.2rem, 2vw, 2rem);
+  border-radius: clamp(1.4rem, 2vw, 2rem);
+  background: var(--treatment-surface);
+}
+
+.about-specialities-track li:nth-child(4n + 2) .about-treatment {
+  --treatment-surface: #a6dac7;
+}
+
+.about-specialities-track li:nth-child(4n + 3) .about-treatment {
+  --treatment-surface: #e7bfd1;
+}
+
+.about-specialities-track li:nth-child(4n) .about-treatment {
+  --treatment-surface: #95bff4;
+}
+
+.about-treatment-copy {
+  max-width: 28ch;
+}
+
+.about-treatment h3 {
+  font-size: clamp(1.35rem, 1.8vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.about-treatment p {
+  margin-top: 1rem;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.45;
+}
+
+.about-treatment img {
+  position: absolute;
+  z-index: -1;
+  right: 0.35rem;
+  bottom: 0.25rem;
+  width: 63%;
+  max-height: 55%;
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.36;
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+.about-treatment-link {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #25295b;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.about-treatment-link:hover {
+  background: #101339;
+}
+
+.about-treatment-link:focus-visible {
+  outline: 2px solid #25295b;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-treatment-link {
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .about-treatment-link:hover {
+    transform: translateX(0.2rem);
+  }
+}
+
+.about-specialities-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.about-specialities-actions .portfolio-button {
+  margin-top: 0;
+}
+
+@media (max-width: 1050px) {
+  .about-specialities-track {
+    --card-width: calc((100% - var(--card-gap)) / 2);
+  }
+}
+
+@media (max-width: 490px) {
+  .about-specialities-track {
+    --card-width: 86%;
+  }
+}

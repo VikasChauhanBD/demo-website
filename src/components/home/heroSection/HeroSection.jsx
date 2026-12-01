@@ -1,268 +1,76 @@
-import React, { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "./HeroSection.css";
-// import HeroImage from "../../../assets/images/hero.png";
 
-const HeroSection = () => {
-  const container = useRef(null);
+const videoId = "06debqbh2qI";
 
-  useGSAP(
-    () => {
-      const hero = container.current;
+export default function HeroSection() {
+  const videoDialog = useRef(null);
+  const [videoOpen, setVideoOpen] = useState(false);
 
-      const bg = hero.querySelector(".classes-hero-bg");
-      const eyebrow = hero.querySelector(".classes-hero-eyebrow");
-      const title = hero.querySelector(".classes-hero-title");
-      const button = hero.querySelector(".classes-hero-button");
-      const videoCard = hero.querySelector(".classes-hero-video-card");
-      const videoLabel = hero.querySelector(".classes-hero-video-label");
-
-      // Initial states
-      gsap.set(bg, {
-        scale: 1.12,
-      });
-
-      gsap.set([eyebrow, title, button, videoCard, videoLabel], {
-        opacity: 0,
-      });
-
-      gsap.set(eyebrow, {
-        y: -20,
-      });
-
-      gsap.set(title, {
-        y: 60,
-      });
-
-      gsap.set(button, {
-        y: 30,
-        scale: 0.92,
-      });
-
-      gsap.set(videoCard, {
-        y: 60,
-        scale: 0.94,
-      });
-
-      gsap.set(videoLabel, {
-        y: 15,
-      });
-
-      // Main entrance timeline
-      const tl = gsap.timeline({
-        defaults: {
-          ease: "power3.out",
-        },
-      });
-
-      tl.fromTo(
-        bg,
-        {
-          scale: 1.8,
-          opacity: 0,
-          clipPath: "inset(100% 100% 100% 100%)",
-        },
-        {
-          scale: 1.2,
-          opacity: 1,
-          duration: 1.8,
-          clipPath: "inset(0% 0% 0% 0%)",
-          ease: "power3.out",
-        },
-      )
-        .to(
-          eyebrow,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-          },
-          "-=1.1",
-        )
-        .to(
-          title,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-          },
-          "-=0.25",
-        )
-        .to(
-          button,
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.6,
-          },
-          "-=0.4",
-        )
-        .to(
-          videoLabel,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-          },
-          "-=0.35",
-        )
-        .to(
-          videoCard,
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-          },
-          "-=0.2",
-        );
-
-      // Subtle parallax on mouse movement
-      const moveX = gsap.quickTo(bg, "x", {
-        duration: 0.8,
-        ease: "power3.out",
-      });
-
-      const moveY = gsap.quickTo(bg, "y", {
-        duration: 0.8,
-        ease: "power3.out",
-      });
-
-      const handleMouseMove = (event) => {
-        const rect = hero.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const moveXValue = (x / rect.width - 0.5) * 20;
-
-        const moveYValue = (y / rect.height - 0.5) * 20;
-
-        moveX(moveXValue);
-        moveY(moveYValue);
-      };
-
-      hero.addEventListener("mousemove", handleMouseMove);
-
-      return () => {
-        hero.removeEventListener("mousemove", handleMouseMove);
-      };
-    },
-    {
-      scope: container,
-    },
-  );
+  function openVideo() {
+    videoDialog.current.showModal();
+    setVideoOpen(true);
+  }
 
   return (
-    <>
-      <section className="classes-hero-section" ref={container}>
-        {/* Background */}
-        <div className="classes-hero-background">
-          {/* <img src={HeroImage} alt="" className="classes-hero-bg" /> */}
-          <img
-            src="https://cdn.sanity.io/images/nyyhaljw/production/1f158eb8bcdc2d6b58b754bc4b7192a7dd9a2e83-2450x1445.webp?rect=0,34,2450,1378&w=1600&h=900&q=80&auto=format&w=1920"
-            alt=""
-            className="classes-hero-bg"
-          />
+    <section className="home-hero" aria-labelledby="home-hero-title">
+      <div className="home-hero-layout">
+        <div className="home-hero-copy">
+          <p className="home-hero-eyebrow">Orthopedic surgeon · Educator</p>
+          <h1 id="home-hero-title">Dr. Apurv<br />Mehra</h1>
+          <p className="home-hero-bio">
+            MBBS, MS, DNB (Orthopedics)
+            <br />
+            Robotic joint replacement surgeon, orthopedic educator and author.
+            Founder of Vidya Jeevan Orthopedics Centre.
+          </p>
+          <Link className="home-hero-approach" to="/about#specialities">
+            Discover my approach
+          </Link>
         </div>
 
-        {/* Dark overlay */}
-        <div className="classes-hero-overlay"></div>
+        <div className="home-hero-panel" aria-hidden="true" />
+        <img
+          className="home-hero-portrait"
+          src="/images/hero/dr-apurv-mehra.png"
+          alt="Dr. Apurv Mehra"
+          width="600"
+          height="600"
+          fetchPriority="high"
+        />
 
-        {/* Gradient */}
-        <div className="classes-hero-gradient"></div>
-
-        {/* Content */}
-        <div className="classes-hero-content">
-          <div className="classes-hero-copy">
-            <span className="classes-hero-eyebrow">UNLOCK YOUR POTENTIAL</span>
-
-            <h1 className="classes-hero-title">
-              Freedom begins the
-              <br />
-              moment you decide.
-            </h1>
-
-            <button className="classes-hero-button">
-              <span>Get Started</span>
-
-              <span className="classes-hero-button-arrow">→</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Video */}
-        <div className="classes-hero-video-wrapper classes-hero-video-desktop">
-          <div className="classes-hero-video-label">
-            <span className="classes-hero-label-dot"></span>
-            NEXT EVENT
-          </div>
-
-          <div className="classes-hero-video-card">
-            <video
-              className="classes-hero-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-            >
-              <source
-                src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-                type="video/mp4"
-              />
-            </video>
-
-            <div className="classes-hero-video-overlay"></div>
-
-            <div className="classes-hero-video-content">
-              <button className="classes-hero-play-button">
-                <span className="classes-hero-play-icon">▶</span>
-
-                <span>Watch</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mobile Video */}
-      <div className="classes-hero-mobile-video">
-        <div className="classes-hero-video-label">
-          <span className="classes-hero-label-dot"></span>
-          NEXT EVENT
-        </div>
-
-        <div className="classes-hero-video-card">
-          <video
-            className="classes-hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          >
-            <source
-              src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-              type="video/mp4"
-            />
-          </video>
-
-          <div className="classes-hero-video-overlay"></div>
-
-          <div className="classes-hero-video-content">
-            <button className="classes-hero-play-button">
-              <span className="classes-hero-play-icon">▶</span>
-
-              <span>Watch</span>
-            </button>
-          </div>
+        <div className="home-hero-join" aria-hidden="true" />
+        <div className="home-hero-video">
+          <img src="/images/hero/video-preview.jpg" alt="" width="480" height="360" />
+          <button className="home-hero-play" type="button" onClick={openVideo} aria-haspopup="dialog">
+            <span className="home-hero-play-icon" aria-hidden="true" />
+            Watch video
+          </button>
         </div>
       </div>
-    </>
-  );
-};
 
-export default HeroSection;
+      <dialog
+        className="home-hero-dialog"
+        ref={videoDialog}
+        aria-label="Dr. Apurv Mehra introduction video"
+        onClose={() => setVideoOpen(false)}
+      >
+        <form method="dialog">
+          <button type="submit" autoFocus>Close video</button>
+        </form>
+        {videoOpen && (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
+            title="Dr. Apurv Mehra introduction"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        )}
+        <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer">
+          Watch on YouTube
+        </a>
+      </dialog>
+    </section>
+  );
+}

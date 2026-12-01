@@ -1,18 +1,17 @@
-import React from "react";
 import HeroSection from "../components/home/heroSection/HeroSection";
-import Specialities from "../components/home/specialities/Specialities";
-import EventsSection from "../components/home/events/EventsSection";
-import Pillars from "../components/home/pillers/Pillars";
+import QuoteSection from "../components/home/quote/QuoteSection";
+import MeetSection from "../components/home/meet/MeetSection";
+import ProfessionSection from "../components/home/profession/ProfessionSection";
+import ProjectOverviewSection from "../components/home/projects/ProjectOverviewSection";
 
-function HomePage() {
+export default function HomePage() {
   return (
-    <div>
+    <>
       <HeroSection />
-      <Specialities />
-      <EventsSection />
-      <Pillars />
-    </div>
+      <QuoteSection />
+      <MeetSection />
+      <ProfessionSection />
+      <ProjectOverviewSection />
+    </>
   );
 }
-
-export default HomePage;
