@@ -1,4 +1,5 @@
 import { projects } from "../../../data/projects";
+import "./ProjectOverviewSection.css";
 
 const assetPath = "/images/portfolio/";
 
@@ -10,7 +11,7 @@ export default function ProjectOverviewSection() {
           <p className="portfolio-label">His projects</p>
           <h2 className="portfolio-title" id="project-overview-title">Ideas That Became Institutions</h2>
         </header>
-        <div className="portfolio-project-grid">
+        <div className="portfolio-project-list">
           {projects.map(({ id, name, website, description, image, imageAlt, logo, logoAlt }) => (
             <article className={`portfolio-project portfolio-project--${id} portfolio-reveal`} key={id}>
               <div className="portfolio-project-image">
@@ -20,7 +21,7 @@ export default function ProjectOverviewSection() {
                 {logo && <img className="portfolio-project-logo" src={assetPath + logo} alt={logoAlt ?? ""} loading="lazy" />}
                 <h3>{name}</h3>
                 <p>{description}</p>
-                <a className="portfolio-button portfolio-project-link" href={website} aria-label={`Explore Project: ${name}`}>
+                <a className="portfolio-project-link" href={website} aria-label={`Explore Project: ${name}`}>
                   Explore Project
                 </a>
               </div>

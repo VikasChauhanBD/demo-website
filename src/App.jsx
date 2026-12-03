@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 
-import Navbar2 from "./components/comman/navbar2/Navbar2";
+import Navbar from "./components/comman/navbar/Navbar";
 import Footer from "./components/comman/footer/Footer";
 import ScrollToTop from "./hooks/ScrollToTop";
 import HomePage from "./pages/HomePage";
@@ -14,10 +14,24 @@ import GalleryPage from "./pages/GalleryPage";
 
 const pages = [
   { path: "/", label: "Home", Component: HomePage, published: true },
-  { path: "/about", label: "About Dr. Apurv Mehra", navigationLabel: "About", Component: AboutPage, published: true },
+  {
+    path: "/about",
+    label: "About Dr. Apurv Mehra",
+    navigationLabel: "About",
+    Component: AboutPage,
+    published: true,
+  },
   { path: "/clinic", label: "Vidya Jeevan Clinic", Component: ClinicPage },
-  { path: "/initiatives", label: "His Initiatives", Component: InitiativesPage },
-  { path: "/mentors", label: "His Inspirations / Mentors", Component: MentorsPage },
+  {
+    path: "/initiatives",
+    label: "His Initiatives",
+    Component: InitiativesPage,
+  },
+  {
+    path: "/mentors",
+    label: "His Inspirations / Mentors",
+    Component: MentorsPage,
+  },
   { path: "/students", label: "Students", Component: StudentsPage },
   { path: "/gallery", label: "Gallery", Component: GalleryPage },
 ];
@@ -25,7 +39,7 @@ const pages = [
 export default function App() {
   return (
     <BrowserRouter>
-      <Navbar2 pages={pages} />
+      <Navbar pages={pages} />
       <ScrollToTop />
       <main>
         <Routes>

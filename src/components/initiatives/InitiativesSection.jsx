@@ -1,3 +1,5 @@
+import { conceptualOrthopedicsWebsite } from "../../data/projects";
+
 export default function InitiativesSection() {
   return (
     <section id="initiatives" aria-labelledby="initiatives-title">
@@ -24,7 +26,7 @@ export default function InitiativesSection() {
         <h3>eConceptual</h3>
         <h4>Apps</h4>
         <h4>His Vision</h4>
-        <a href="https://econceptual.com/">Explore eConceptual</a>
+        <a href={conceptualOrthopedicsWebsite}>Explore Conceptual Orthopedics</a>
       </article>
 
       <article id="corebtr">

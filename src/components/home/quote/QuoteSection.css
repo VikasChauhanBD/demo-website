@@ -1,55 +1,228 @@
 .home-quote {
-  position: relative;
-  isolation: isolate;
+  --quote-surface: #f5f8fb;
   overflow: hidden;
-  padding: clamp(4.5rem, 9vw, 9rem) clamp(1.25rem, 7vw, 7rem);
-  border-top: 1px solid #2d3034;
-  background: #12161c;
-  color: #faf7ee;
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+  background: var(--quote-surface);
+  color: #17243b;
+}
+
+.home-quote-figure {
+  margin: 0;
+}
+
+.home-quote-text {
+  margin: 1.75rem auto 0;
+  padding-inline: 1.25rem;
+  color: #24456e;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   text-align: center;
-}
-
-.home-quote::before {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  color: #e9c88e13;
-  font: 700 clamp(18rem, 40vw, 43rem) / 0.7 var(--font-sans);
-  content: "“";
-  transform: translate(-50%, -31%);
-}
-
-.home-quote-label {
-  margin-bottom: 1.5rem;
-  color: #e9c88e;
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.home-quote-figure blockquote {
-  max-width: 24ch;
-  margin-inline: auto;
-  font-size: clamp(2.25rem, 5.35vw, 6rem);
-  font-weight: 650;
-  line-height: 1.06;
-  letter-spacing: -0.065em;
   text-wrap: balance;
 }
 
-.home-quote-figure figcaption {
-  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+.home-quote-marquee {
+  display: flex;
+  overflow: hidden;
+  color: var(--quote-surface);
+  -webkit-text-stroke: 2px #83baff;
+  paint-order: stroke fill;
 }
 
-.home-quote-figure a {
-  color: #e9c88e;
-  font-size: 1rem;
+.home-quote-track {
+  display: flex;
+  flex: none;
+  gap: 0.38em;
+  padding-right: 0.38em;
+  font-family: var(--font-sans);
+  font-size: clamp(4rem, 9.65vw, 10.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  animation: home-quote-scroll 64s linear infinite;
+}
+
+.home-quote-figure[data-paused="true"] .home-quote-track {
+  animation-play-state: paused;
+}
+
+@keyframes home-quote-scroll {
+  to { transform: translateX(-100%); }
+}
+
+.home-quote-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.home-quote-figure a,
+.home-quote-figure button {
+  color: inherit;
   text-underline-offset: 0.25em;
 }
 
-.home-quote-figure a:focus-visible {
-  outline: 2px solid currentColor;
+.home-quote-figure button {
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.home-quote-preview-shell {
+  position: relative;
+  margin-top: calc(-1 * clamp(0.65rem, 1.55vw, 1.75rem));
+}
+
+.home-quote-preview {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 90rem;
+  min-height: 13rem;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  margin-inline: auto;
+  border: 0;
+  padding: 0;
+  background: #232f45;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.home-quote-preview img,
+.home-quote-preview::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-quote-preview img {
+  object-fit: cover;
+}
+
+.home-quote-preview::after {
+  background: linear-gradient(145deg, #263f75aa, #140f31d9);
+  content: "";
+}
+
+.home-quote-play {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: clamp(3.5rem, 8vw, 8rem);
+  aspect-ratio: 1;
+  place-items: center;
+  background: #f3aa5d;
+  color: #fff;
+}
+
+.home-quote-play::before {
+  width: 34%;
+  height: 40%;
+  margin-left: 6%;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+}
+
+.home-quote-preview:hover .home-quote-play,
+.home-quote-preview:focus-visible .home-quote-play {
+  background: #d98235;
+}
+
+.home-quote-preview-corner {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  height: 48%;
+  pointer-events: none;
+}
+
+.home-quote-preview-corner::before,
+.home-quote-preview-corner::after {
+  position: absolute;
+  inset-block: 0;
+  background: var(--quote-surface);
+  content: "";
+}
+
+.home-quote-preview-corner::before {
+  left: 0;
+  width: 65%;
+  clip-path: polygon(0 49%, 100% 0, 100% 34%, 0 83%, 0 100%, 32% 100%, 100% 69%, 100% 100%, 0 100%);
+}
+
+.home-quote-preview-corner::after {
+  right: 0;
+  width: 35%;
+  clip-path: polygon(0 34%, 100% 8%, 100% 43%, 0 69%, 0 100%, 100% 74%, 100% 100%, 0 100%);
+}
+
+.home-quote :is(a, button):focus-visible {
+  outline: 2px solid #3268a4;
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-quote-marquee,
+  .home-quote-figure button {
+    display: none;
+  }
+
+  .home-quote-preview-shell {
+    margin-top: 0;
+  }
+}
+
+.home-quote-dialog {
+  width: min(56rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 1rem;
+  border: 1px solid #4b586b;
+  border-radius: 1rem;
+  background: #101722;
+  color: #fff;
+}
+
+.home-quote-dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.home-quote-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.home-quote-dialog button,
+.home-quote-dialog a {
+  color: inherit;
+}
+
+.home-quote-dialog button {
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: 100px;
+  background: #303d51;
+  cursor: pointer;
+}
+
+.home-quote-dialog iframe {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }

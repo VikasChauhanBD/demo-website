@@ -1,3 +1,5 @@
+export const conceptualOrthopedicsWebsite = "https://conceptualorthopedics.com/";
+
 export const projects = [
   {
     id: "clinic",
@@ -34,10 +36,10 @@ export const projects = [
   },
   {
     id: "econceptual",
-    name: "eConceptual",
+    name: "Conceptual Orthopedics",
     to: "/initiatives#econceptual",
-    website: "https://econceptual.com/",
-    description: "A medical education platform that helps residents connect specialty training with clinical practice.",
+    website: conceptualOrthopedicsWebsite,
+    description: "An education platform for orthopedic residents and practitioners, with clinical case discussions, lectures and mentorship.",
     image: "econceptual.webp",
     imageAlt: "eConceptual learning platform",
     logo: "econceptual-logo.png",
