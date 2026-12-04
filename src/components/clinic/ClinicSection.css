@@ -1,0 +1,79 @@
+.vidya-clinic {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.vidya-clinic :is(section, div)[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.vidya-clinic :is(p, address) {
+  line-height: 1.65;
+}
+
+.vidya-clinic address {
+  font-style: normal;
+}
+
+.vidya-clinic :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.vj-section {
+  padding-block: clamp(3rem, 6vw, 6.5rem);
+}
+
+.vj-primary.portfolio-button {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
+.vj-primary.portfolio-button:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+}
+
+.vj-link {
+  color: var(--color-accent);
+  font-weight: 750;
+  text-underline-offset: 0.25em;
+}
+
+.vj-photo {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface-tint);
+}
+
+.vj-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vj-photo--reception {
+  aspect-ratio: 1.76;
+}
+
+.vj-photo--reception img {
+  position: absolute;
+  top: -130%;
+  left: -41.48%;
+  width: 284.1%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vidya-clinic *,
+  .vidya-clinic *::before,
+  .vidya-clinic *::after {
+    transition: none;
+    animation: none;
+  }
+}

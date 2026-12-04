@@ -250,6 +250,10 @@ export const specialtyPrograms = [
     "https://conceptualfetalmedicine.com/",
     programmeIcons + "fetal-medicine-mark.webp",
   ],
-  ["Physiotherapy", "Educational post on LinkedIn", "#"],
+  [
+    "Physiotherapy",
+    "Educational post on LinkedIn",
+    "https://www.conceptualphysiotherapy.com/",
+  ],
 ];
 // Add programme-specific launch dates, artwork and faculty photographs when verified.

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 
 import Navbar from "./components/comman/navbar/Navbar";
+import ContextCursor from "./components/comman/contextCursor/ContextCursor";
 import Footer from "./components/comman/footer/Footer";
 import ScrollToTop from "./hooks/ScrollToTop";
 import HomePage from "./pages/HomePage";
@@ -21,7 +22,7 @@ const pages = [
     Component: AboutPage,
     published: true,
   },
-  { path: "/clinic", label: "Vidya Jeevan Clinic", Component: ClinicPage },
+  { path: "/clinic", label: "Vidya Jeevan Clinic", Component: ClinicPage, published: true },
   {
     path: "/initiatives",
     label: "His Initiatives",
@@ -49,6 +50,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer pages={pages} />
+      <ContextCursor />
     </BrowserRouter>
   );
 }

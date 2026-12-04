@@ -1,7 +1,7 @@
 .about-specialities {
   padding-block: clamp(3rem, 6vw, 7rem);
-  background: #e8f0f7;
-  color: #142131;
+  background: var(--color-surface-tint);
+  color: var(--color-ink);
 }
 
 .about-specialities-heading {
@@ -28,7 +28,7 @@
 
 .about-specialities-intro {
   max-width: 60ch;
-  color: #41566a;
+  color: var(--color-muted);
   line-height: 1.7;
 }
 
@@ -46,16 +46,16 @@
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 50%;
-  background: #fff;
-  color: #164d7e;
+  background: var(--color-surface);
+  color: var(--color-accent);
   font: inherit;
   font-size: 1.25rem;
   cursor: pointer;
 }
 
 .about-specialities-carousel button:enabled:hover {
-  background: #164d7e;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .about-specialities-carousel button:disabled {
@@ -64,7 +64,7 @@
 }
 
 .about-specialities-carousel button:focus-visible {
-  outline: 2px solid #164d7e;
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -98,8 +98,8 @@
   min-height: 17rem;
   overflow: hidden;
   padding: clamp(1.2rem, 2vw, 2rem);
-  border-top: 1px solid #c1d5e6;
-  background: linear-gradient(145deg, #fff, #f5f8fa);
+  border-top: 1px solid var(--color-line);
+  background: linear-gradient(145deg, var(--color-surface), var(--color-surface-tint));
   color: inherit;
   text-decoration: none;
 }
@@ -111,7 +111,7 @@
   width: 100%;
   height: 100%;
   padding: 12%;
-  background: #132a42;
+  background: var(--color-navy-raised);
   object-fit: contain;
   object-position: right bottom;
   opacity: 0;
@@ -121,7 +121,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(115deg, #0b1c30f5, #102b48b8);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--color-navy-deep) 96%, transparent), color-mix(in srgb, var(--color-navy) 85%, transparent));
   opacity: 0;
   content: "";
 }
@@ -129,7 +129,7 @@
 .about-treatment-number {
   display: block;
   margin-bottom: 1rem;
-  color: #946827;
+  color: var(--color-accent);
   font-size: clamp(2rem, 3vw, 3rem);
   font-weight: 800;
   line-height: 1;
@@ -151,19 +151,19 @@
 
 .about-treatment p {
   margin-top: 0.9rem;
-  color: #41566a;
+  color: var(--color-muted);
   line-height: 1.55;
 }
 
 .about-treatment:is(:hover, :focus-visible) {
   transform: translateY(-0.35rem);
-  border-color: #d9ae63;
-  box-shadow: 0 1rem 1.8rem #102b4833;
-  color: #fff;
+  border-color: var(--color-accent-on-dark);
+  box-shadow: 0 1rem 1.8rem color-mix(in srgb, var(--color-navy) 20%, transparent);
+  color: var(--color-surface);
 }
 
 .about-treatment:is(:hover, :focus-visible) :is(p, .about-treatment-number) {
-  color: #f3e3c4;
+  color: var(--color-accent-pale);
 }
 
 .about-treatment:is(:hover, :focus-visible) img,
@@ -172,7 +172,7 @@
 }
 
 .about-treatment:focus-visible {
-  outline: 2px solid #164d7e;
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 

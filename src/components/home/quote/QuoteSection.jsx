@@ -29,7 +29,7 @@ export default function QuoteSection() {
           ))}
         </div>
         <div className="portfolio-shell home-quote-preview-shell">
-          <button className="home-quote-preview" type="button" aria-label="Watch Dr. Apurv Mehra" aria-haspopup="dialog" onClick={openVideo}>
+          <button className="home-quote-preview" data-cursor="video" type="button" aria-label="Watch Dr. Apurv Mehra" aria-haspopup="dialog" onClick={openVideo}>
             <img src="/images/portfolio/odd.jpg" alt="" loading="lazy" />
             <span className="home-quote-play" aria-hidden="true" />
             <span className="home-quote-preview-corner" aria-hidden="true" />

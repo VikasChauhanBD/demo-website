@@ -7,6 +7,26 @@
 }
 
 :root {
+  --color-canvas: #fffaf3;
+  --color-surface: #ffffff;
+  --color-surface-tint: #f5ece1;
+  --color-line: #ded1c3;
+  --color-line-strong: #9f8978;
+  --color-ink: #252633;
+  --color-muted: #645952;
+  --color-navy-deep: #252431;
+  --color-navy: #302d3d;
+  --color-navy-raised: #3d394a;
+  --color-line-dark: #716879;
+  --color-on-dark: #fffaf3;
+  --color-muted-on-dark: #ded5df;
+  --color-accent: #873d32;
+  --color-accent-hover: #6b2d25;
+  --color-accent-line: #a06554;
+  --color-accent-on-dark: #f1bea6;
+  --color-accent-pale: #f6dece;
+  --color-danger: #a81d36;
+
   --font-sans:
     Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
@@ -28,6 +48,8 @@ body,
 
 body {
   font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -78,11 +100,6 @@ textarea {
 
 } */
 
-/* Primary - #004d7a
-Secondary - #e1dace 
-text - #222222
-cta - #ff9b6b */
-
 .portfolio-shell {
   width: min(100% - 2 * clamp(1.25rem, 6vw, 7rem), 90rem);
   margin-inline: auto;
@@ -90,7 +107,7 @@ cta - #ff9b6b */
 
 .portfolio-label {
   margin-bottom: 1.25rem;
-  color: #775724;
+  color: var(--color-accent);
   font-size: 0.8125rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -127,9 +144,9 @@ cta - #ff9b6b */
 }
 
 .portfolio-button:hover {
-  border-color: #897044;
-  background: #897044;
-  color: #fff;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .portfolio-button:focus-visible,
@@ -138,124 +155,17 @@ cta - #ff9b6b */
   outline-offset: 4px;
 }
 
-.portfolio-meet {
-  padding-block: clamp(4.5rem, 9vw, 10rem);
-  background: #f7f3eb;
-  color: #121b28;
-}
-
-.portfolio-meet-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2.5rem, 7.5vw, 8rem);
-}
-
-.portfolio-meet-photo {
-  position: relative;
-  isolation: isolate;
-  margin: 0 clamp(0.75rem, 2vw, 1.75rem) clamp(0.75rem, 2vw, 1.75rem) 0;
-}
-
-.portfolio-meet-photo::before {
-  position: absolute;
-  z-index: -1;
-  inset: 11% calc(-1 * clamp(0.75rem, 2vw, 1.75rem)) calc(-1 * clamp(0.75rem, 2vw, 1.75rem)) 14%;
-  border: 1px solid #aa8d58;
-  content: "";
-}
-
-.portfolio-meet-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 5 / 6;
-  object-fit: cover;
-  object-position: 47% bottom;
-}
-
-.portfolio-meet .portfolio-title {
-  font-size: clamp(2.5rem, 4.3vw, 5.25rem);
-}
-
-.portfolio-roles {
-  margin-top: 1.75rem;
-}
-
-.portfolio-roles > div {
-  display: grid;
-  grid-template-columns: minmax(7rem, 0.75fr) minmax(0, 1fr);
-  gap: 0.5rem 1.125rem;
-  padding-block: 0.85rem;
-  border-top: 1px solid #d4caBA;
-}
-
-.portfolio-roles dt {
-  font-weight: 800;
-}
-
-.portfolio-roles dd {
-  color: #494d56;
-  line-height: 1.55;
-}
-
-.portfolio-practice {
-  padding-block: clamp(4rem, 8vw, 9rem);
-  background: #101925;
-  color: #f8f4ed;
-}
-
-.portfolio-practice-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 6rem);
-}
-
-.portfolio-practice .portfolio-label {
-  color: #e0bc81;
-}
-
-.portfolio-practice .portfolio-intro {
-  color: #c9d0d9;
-}
-
-.portfolio-practice .portfolio-button:hover {
-  border-color: #e0bc81;
-  background: #e0bc81;
-  color: #101925;
-}
-
-.portfolio-practice-photo {
-  padding: clamp(1rem, 3vw, 2.75rem);
-  border: 1px solid #3b4654;
-  background: #182433;
-}
-
-.portfolio-practice-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.portfolio-practice-photo figcaption {
-  margin-top: 1rem;
-  color: #c9d0d9;
-  font-size: 0.875rem;
-  text-align: center;
-}
-
 .portfolio-text-link {
   margin-top: 0.5rem;
-  color: #121b28;
+  color: var(--color-ink);
   font-size: 0.875rem;
   font-weight: 800;
-  text-decoration-color: #927141;
+  text-decoration-color: var(--color-accent-line);
   text-underline-offset: 0.35em;
 }
 
 .portfolio-text-link:hover {
-  color: #775724;
+  color: var(--color-accent);
 }
 
 @supports (animation-timeline: view()) {
@@ -273,33 +183,6 @@ cta - #ff9b6b */
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 850px) {
-  .portfolio-meet-grid,
-  .portfolio-practice-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .portfolio-meet-photo {
-    max-width: 38rem;
-  }
-
-  .portfolio-meet-photo img {
-    aspect-ratio: 1;
-  }
-
-  .portfolio-practice-photo {
-    width: min(100%, 35rem);
-    justify-self: end;
-  }
-
-}
-
-@media (max-width: 550px) {
-  .portfolio-roles > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .portfolio-button {
     transition: none;
@@ -313,8 +196,8 @@ cta - #ff9b6b */
   justify-items: center;
   gap: 0.75rem;
   padding: 3rem 1.25rem;
-  background: #faf6ee;
-  color: #182433;
+  background: var(--color-canvas);
+  color: var(--color-ink);
   text-align: center;
 }
 
@@ -324,6 +207,6 @@ cta - #ff9b6b */
 }
 
 .coming-soon-page p {
-  color: #775724;
+  color: var(--color-accent);
   font-weight: 750;
 }

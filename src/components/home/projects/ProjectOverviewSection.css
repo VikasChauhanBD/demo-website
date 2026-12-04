@@ -1,7 +1,7 @@
 .portfolio-projects {
   padding-block: clamp(4rem, 8vw, 8rem);
-  background: #232b49;
-  color: #fff;
+  background: var(--color-navy);
+  color: var(--color-on-dark);
 }
 
 .portfolio-projects > .portfolio-shell {
@@ -13,7 +13,7 @@
 }
 
 .portfolio-projects-heading .portfolio-label {
-  color: #c7d4ef;
+  color: var(--color-on-dark);
 }
 
 .portfolio-project-list {
@@ -22,22 +22,15 @@
 }
 
 .portfolio-project {
-  --project-accent: #b8d3ff;
   display: grid;
   grid-template-columns: 18% 9% minmax(0, 1fr);
   isolation: isolate;
 }
 
-.portfolio-project--odd { --project-accent: #dfceff; }
-.portfolio-project--experience { --project-accent: #9ce9ce; }
-.portfolio-project--econceptual { --project-accent: #a5e9f6; }
-.portfolio-project--corebtr { --project-accent: #f7c9df; }
-.portfolio-project--pharma { --project-accent: #ffd1b7; }
-
 .portfolio-project::before {
   grid-area: 1 / 2 / 2 / -1;
   z-index: -1;
-  background: #12192d;
+  background: var(--color-canvas);
   content: "";
 }
 
@@ -45,7 +38,7 @@
   grid-area: 1 / 1 / 2 / 3;
   align-self: start;
   aspect-ratio: 1;
-  background: #e7ebf4;
+  background: var(--color-surface-tint);
 }
 
 .portfolio-project-image img {
@@ -60,6 +53,7 @@
   align-self: center;
   min-width: 0;
   padding: clamp(1.75rem, 4.5vw, 4.5rem);
+  color: var(--color-ink);
 }
 
 .portfolio-project-logo {
@@ -70,7 +64,7 @@
   margin-bottom: 0.85rem;
   padding: 0.25rem;
   border-radius: 0.25rem;
-  background: #fff;
+  background: var(--color-surface);
   object-fit: contain;
 }
 
@@ -83,7 +77,7 @@
 .portfolio-project p {
   max-width: 64ch;
   margin-top: 0.9rem;
-  color: #e1e6f0;
+  color: var(--color-muted);
   line-height: 1.65;
 }
 
@@ -92,7 +86,7 @@
   min-height: 44px;
   align-items: center;
   margin-top: 0.75rem;
-  color: var(--project-accent);
+  color: var(--color-accent);
   font-weight: 750;
   text-decoration: none;
   text-underline-offset: 0.2em;

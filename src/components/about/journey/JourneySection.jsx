@@ -59,7 +59,7 @@ function SpecialtyPrograms() {
       <button type="button" aria-label="Previous programme" aria-controls="journey-programmes-track" disabled={edges.start} onClick={() => move(-1)}>
         <span aria-hidden="true">←</span>
       </button>
-      <ul id="journey-programmes-track" ref={trackRef}>
+      <ul id="journey-programmes-track" data-scroll-track ref={trackRef}>
         {specialtyPrograms.map(([name, detail, website, icon]) => (
           <li key={name}>
             <a href={website}>

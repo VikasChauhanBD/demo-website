@@ -27,8 +27,8 @@ const PinGate = ({ children }) => {
     width: "160%",
     left: "-30%",
     padding: "9px 0",
-    backgroundColor: "#feb122",
-    color: "#1d204b",
+    backgroundColor: "var(--color-accent-pale)",
+    color: "var(--color-ink)",
     fontWeight: 800,
     fontSize: "11px",
     letterSpacing: "0.18em",
@@ -75,7 +75,7 @@ const PinGate = ({ children }) => {
 
       <h2
         style={{
-          color: "#1d204b",
+          color: "var(--color-ink)",
           fontSize: "28px",
           position: "relative",
           zIndex: 20,
@@ -85,7 +85,7 @@ const PinGate = ({ children }) => {
       </h2>
       <h3
         style={{
-          color: "#1767be",
+          color: "var(--color-accent)",
           fontSize: "22px",
           margin: "8px 0",
           position: "relative",
@@ -96,7 +96,7 @@ const PinGate = ({ children }) => {
       </h3>
       <p
         style={{
-          color: "#3f3f3f",
+          color: "var(--color-muted)",
           fontSize: "18px",
           marginBottom: "16px",
           position: "relative",
@@ -119,7 +119,7 @@ const PinGate = ({ children }) => {
             padding: "10px",
             fontSize: "16px",
             borderRadius: "4px",
-            border: "1px solid #ccc",
+            border: "1px solid var(--color-line-strong)",
             marginRight: "8px",
           }}
         />
@@ -128,8 +128,8 @@ const PinGate = ({ children }) => {
         <button
           type="submit"
           style={{
-            backgroundColor: "#feb122",
-            color: "#1d204b",
+            backgroundColor: "var(--color-accent)",
+            color: "var(--color-surface)",
             border: "none",
             padding: "10px 20px",
             fontSize: "16px",
@@ -143,7 +143,7 @@ const PinGate = ({ children }) => {
       </form>
 
       {error && (
-        <p style={{ color: "red", position: "relative", zIndex: 20 }}>
+        <p style={{ color: "var(--color-danger)", position: "relative", zIndex: 20 }}>
           {error}
         </p>
       )}

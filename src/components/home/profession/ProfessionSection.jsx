@@ -1,3 +1,5 @@
+import "./ProfessionSection.css";
+
 export default function ProfessionSection() {
   return (
     <section className="portfolio-practice" id="profession" aria-labelledby="profession-title">

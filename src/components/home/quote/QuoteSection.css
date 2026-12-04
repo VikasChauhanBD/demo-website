@@ -1,9 +1,9 @@
 .home-quote {
-  --quote-surface: #f5f8fb;
+  --quote-surface: var(--color-surface-tint);
   overflow: hidden;
   padding-block: clamp(2.5rem, 5vw, 6rem);
   background: var(--quote-surface);
-  color: #17243b;
+  color: var(--color-ink);
 }
 
 .home-quote-figure {
@@ -13,7 +13,7 @@
 .home-quote-text {
   margin: 1.75rem auto 0;
   padding-inline: 1.25rem;
-  color: #24456e;
+  color: var(--color-accent);
   font-size: clamp(1rem, 2vw, 1.5rem);
   text-align: center;
   text-wrap: balance;
@@ -23,7 +23,7 @@
   display: flex;
   overflow: hidden;
   color: var(--quote-surface);
-  -webkit-text-stroke: 2px #83baff;
+  -webkit-text-stroke: 2px var(--color-accent-line);
   paint-order: stroke fill;
 }
 
@@ -91,8 +91,8 @@
   margin-inline: auto;
   border: 0;
   padding: 0;
-  background: #232f45;
-  color: #fff;
+  background: var(--color-navy-raised);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -110,7 +110,7 @@
 }
 
 .home-quote-preview::after {
-  background: linear-gradient(145deg, #263f75aa, #140f31d9);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-navy-raised) 67%, transparent), color-mix(in srgb, var(--color-navy-deep) 85%, transparent));
   content: "";
 }
 
@@ -121,8 +121,8 @@
   width: clamp(3.5rem, 8vw, 8rem);
   aspect-ratio: 1;
   place-items: center;
-  background: #f3aa5d;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .home-quote-play::before {
@@ -136,7 +136,7 @@
 
 .home-quote-preview:hover .home-quote-play,
 .home-quote-preview:focus-visible .home-quote-play {
-  background: #d98235;
+  background: var(--color-accent-hover);
 }
 
 .home-quote-preview-corner {
@@ -170,7 +170,7 @@
 }
 
 .home-quote :is(a, button):focus-visible {
-  outline: 2px solid #3268a4;
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 
@@ -190,10 +190,10 @@
   max-height: calc(100% - 2rem);
   margin: auto;
   padding: 1rem;
-  border: 1px solid #4b586b;
+  border: 1px solid var(--color-line-dark);
   border-radius: 1rem;
-  background: #101722;
-  color: #fff;
+  background: var(--color-navy-deep);
+  color: var(--color-surface);
 }
 
 .home-quote-dialog::backdrop {
@@ -215,7 +215,7 @@
   padding: 0.55rem 0.85rem;
   border: 0;
   border-radius: 100px;
-  background: #303d51;
+  background: var(--color-navy-raised);
   cursor: pointer;
 }
 

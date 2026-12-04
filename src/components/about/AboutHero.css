@@ -1,11 +1,11 @@
 .about-hero {
   overflow: hidden;
-  --hero-background: #050505;
-  --hero-panel: #222225;
+  --hero-background: var(--color-surface-tint);
+  --hero-panel: var(--color-navy-raised);
   --hero-corner: clamp(1.5rem, 2.25vw, 2.5rem);
   padding: clamp(1.5rem, 3vw, 3.5rem) 0 0;
   background: var(--hero-background);
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .about-hero-layout {
@@ -29,8 +29,8 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 1rem;
-  background: #101722;
-  color: #fff;
+  background: var(--color-navy-deep);
+  color: var(--color-surface);
   text-decoration: none;
 }
 
@@ -66,7 +66,7 @@
   border: 0;
   background: rgb(255 255 255 / 15%);
   backdrop-filter: blur(10px);
-  color: #fff;
+  color: var(--color-surface);
   font-family: inherit;
   cursor: pointer;
   font-size: 1rem;
@@ -89,6 +89,7 @@
   display: flex;
   align-items: center;
   gap: 0.45em;
+  color: var(--color-accent);
   font-size: clamp(0.75rem, 0.95vw, 0.875rem);
   font-weight: 500;
   line-height: 1.35;
@@ -114,7 +115,7 @@
 .about-hero-bio {
   max-width: 32ch;
   margin-top: clamp(16px, 1.6vw, 27px);
-  color: #c9c9c9;
+  color: var(--color-muted);
   font-size: clamp(1rem, 1.14vw, 1.25rem);
   line-height: 1.45;
 }
@@ -125,21 +126,21 @@
   min-height: 44px;
   margin-top: clamp(14px, 1.25vw, 24px);
   padding: 0.65rem 1.25rem;
-  border: 1px solid #bd995b;
+  border: 1px solid var(--color-accent);
   border-radius: 100px;
-  color: #fff;
+  color: var(--color-accent);
   font-size: 0.875rem;
   font-weight: 650;
   text-decoration: none;
 }
 
 .about-hero-approach:hover {
-  background: #bd995b;
-  color: var(--hero-background);
+  background: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .about-hero :is(a, button):focus-visible {
-  outline: 2px solid #e9c88e;
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 

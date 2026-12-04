@@ -64,7 +64,7 @@ export default function Specialities() {
           <button type="button" aria-label="Previous specialisation" aria-controls="specialities-track" disabled={edges.start} onClick={() => move(-1)}>
             <span aria-hidden="true">←</span>
           </button>
-          <ol className="about-specialities-track" id="specialities-track" role="list" ref={trackRef}>
+          <ol className="about-specialities-track" id="specialities-track" data-scroll-track role="list" ref={trackRef}>
             {treatments.map(({ icon, title, description, path }, index) => (
               <li key={icon}>
                 <a className="about-treatment" href={clinicSite + path}>

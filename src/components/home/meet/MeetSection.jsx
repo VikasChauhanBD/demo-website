@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import "./MeetSection.css";
 
 export default function MeetSection() {
   return (

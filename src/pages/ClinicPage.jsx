@@ -1,5 +1,5 @@
-import ComingSoon from "../components/comman/comingSoon/ComingSoon";
+import ClinicSection from "../components/clinic/ClinicSection";
 
 export default function ClinicPage() {
-  return <ComingSoon title="Vidya Jeevan Clinic" />;
+  return <ClinicSection />;
 }

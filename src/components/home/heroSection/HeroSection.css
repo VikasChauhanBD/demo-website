@@ -1,8 +1,8 @@
 .home-banner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  background: #faf6ee;
-  color: #182433;
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
 
 .home-banner-portrait {
@@ -34,7 +34,7 @@
   width: 4rem;
   margin: clamp(1.25rem, 3vw, 2.25rem) 0;
   border: 0;
-  border-top: 2px solid #a78b5e;
+  border-top: 2px solid var(--color-accent-line);
 }
 
 .home-banner-intro {
