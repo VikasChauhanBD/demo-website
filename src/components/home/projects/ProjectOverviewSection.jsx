@@ -12,13 +12,15 @@ export default function ProjectOverviewSection() {
           <h2 className="portfolio-title" id="project-overview-title">Ideas That Became Institutions</h2>
         </header>
         <div className="portfolio-project-list">
-          {projects.map(({ id, name, website, description, image, imageAlt, logo, logoAlt }) => (
+          {projects.map(({ id, name, website, description, image, imageAlt, logo, logoURL, logoAlt }) => (
             <article className={`portfolio-project portfolio-project--${id} portfolio-reveal`} key={id}>
               <div className="portfolio-project-image">
                 <img src={assetPath + image} alt={imageAlt} loading="lazy" />
               </div>
               <div className="portfolio-project-copy">
-                {logo && <img className="portfolio-project-logo" src={assetPath + logo} alt={logoAlt ?? ""} loading="lazy" />}
+                {(logoURL || logo) && (
+                  <img className="portfolio-project-logo" src={logoURL || assetPath + logo} alt={logoAlt ?? ""} loading="lazy" />
+                )}
                 <h3>{name}</h3>
                 <p>{description}</p>
                 <a className="portfolio-project-link" href={website} aria-label={`Explore Project: ${name}`}>

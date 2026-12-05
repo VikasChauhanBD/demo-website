@@ -9,7 +9,6 @@ function StoryCarousel({ language, lang, stories }) {
   const track = useRef(null);
   const advance = useRef(null);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -35,7 +34,7 @@ function StoryCarousel({ language, lang, stories }) {
     const slide = strip.children[next];
     const wraps = Math.abs(next - active) > 1;
     strip.scrollTo({
-      left: slide.offsetLeft + (slide.offsetWidth - strip.clientWidth) / 2,
+      left: slide.offsetLeft,
       behavior: motion && !wraps ? "smooth" : "instant",
     });
   }
@@ -45,20 +44,19 @@ function StoryCarousel({ language, lang, stories }) {
   });
 
   useEffect(() => {
-    if (!motion || paused || hovered || focused || !visible) return;
+    if (!motion || hovered || focused || !visible) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) advance.current?.();
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [motion, paused, hovered, focused, visible]);
+  }, [motion, hovered, focused, visible]);
 
   function updateActive() {
     const strip = track.current;
-    const centre = strip.scrollLeft + strip.clientWidth / 2;
     let nearest = 0;
     let distance = Infinity;
     Array.from(strip.children).forEach((slide, index) => {
-      const nextDistance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - centre);
+      const nextDistance = Math.abs(slide.offsetLeft - strip.scrollLeft);
       if (nextDistance < distance) {
         nearest = index;
         distance = nextDistance;
@@ -74,25 +72,26 @@ function StoryCarousel({ language, lang, stories }) {
       }}>
       <div className="vj-testimonial-heading">
         <h3 id={`${id}-heading`}>Patient stories in {language}</h3>
-        <div className="vj-testimonial-controls">
-          {motion && <button type="button" onClick={() => setPaused(!paused)}>{paused ? "Resume autoplay" : "Pause autoplay"}</button>}
-          <button type="button" aria-controls={id} aria-label={`Previous ${language} testimonial`} onClick={() => move(-1)}>‹</button>
-          <button type="button" aria-controls={id} aria-label={`Next ${language} testimonial`} onClick={() => move(1)}>›</button>
-        </div>
       </div>
-      <ul ref={track} id={id} className="vj-testimonial-track" aria-labelledby={`${id}-heading`} tabIndex={0}
-        onScroll={updateActive}
-        onKeyDown={(event) => {
-          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-          event.preventDefault();
-          move(event.key === "ArrowRight" ? 1 : -1);
-        }}>
-        {stories.map(({ src, name }, index) => (
-          <li key={src} data-current={active === index}>
-            <img src={src} alt={`Testimonial from ${name}`} lang={lang} loading="lazy" decoding="async" />
-          </li>
-        ))}
-      </ul>
+      <div className="vj-testimonial-row">
+        <button className="vj-testimonial-arrow" type="button" aria-controls={id} aria-label={`Previous ${language} testimonial`} onClick={() => move(-1)}>‹</button>
+        <div className="vj-testimonial-viewport">
+          <ul ref={track} id={id} className="vj-testimonial-track" aria-labelledby={`${id}-heading`} tabIndex={0}
+            onScroll={updateActive}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              move(event.key === "ArrowRight" ? 1 : -1);
+            }}>
+            {stories.map(({ src, name }, index) => (
+              <li key={src} data-current={active === index}>
+                <img src={src} alt={`Testimonial from ${name}`} lang={lang} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button className="vj-testimonial-arrow" type="button" aria-controls={id} aria-label={`Next ${language} testimonial`} onClick={() => move(1)}>›</button>
+      </div>
     </div>
   );
 }

@@ -1,50 +1,97 @@
 .portfolio-practice {
-  padding-block: clamp(4rem, 8vw, 9rem);
-  background: var(--color-surface-tint);
+  padding-block: clamp(3rem, 7vw, 7rem);
+  background: var(--color-canvas);
   color: var(--color-ink);
 }
 
-.portfolio-practice-grid {
+.portfolio-practice-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-areas: "photo copy" "specialties link";
+  gap: 0.75rem;
 }
 
-.portfolio-practice .portfolio-label {
-  color: var(--color-accent);
+.portfolio-practice-layout > * {
+  border-radius: 0.875rem;
 }
 
-.portfolio-practice .portfolio-intro {
+.portfolio-practice-copy {
+  grid-area: copy;
+  padding: clamp(1.25rem, 4vw, 4rem);
+  background: var(--color-surface-tint);
+}
+
+.portfolio-practice-copy .portfolio-title {
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 5vw, 5rem);
+}
+
+.portfolio-practice-copy .portfolio-intro {
   color: var(--color-muted);
 }
 
 .portfolio-practice-photo {
-  padding: clamp(1rem, 3vw, 2.75rem);
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 15rem;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.portfolio-practice-specialties {
+  grid-area: specialties;
+  padding: clamp(1.25rem, 3vw, 3rem);
   border: 1px solid var(--color-line);
   background: var(--color-surface);
 }
 
-.portfolio-practice-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
+.portfolio-practice-specialties h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.125rem;
 }
 
-.portfolio-practice-photo figcaption {
-  margin-top: 1rem;
+.portfolio-practice-specialties ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
   color: var(--color-muted);
-  font-size: 0.875rem;
-  text-align: center;
+  line-height: 1.6;
 }
 
-@media (max-width: 850px) {
-  .portfolio-practice-grid {
+.portfolio-practice-link {
+  grid-area: link;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: clamp(1.125rem, 2.5vw, 2.25rem);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.portfolio-practice-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portfolio-practice-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 740px) {
+  .portfolio-practice-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "photo" "specialties" "link";
   }
 
   .portfolio-practice-photo {
-    width: min(100%, 35rem);
-    justify-self: end;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
   }
 }
