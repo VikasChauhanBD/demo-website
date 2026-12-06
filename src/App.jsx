@@ -1,10 +1,13 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 
+// Components
 import Navbar from "./components/comman/navbar/Navbar";
 import ContextCursor from "./components/comman/contextCursor/ContextCursor";
 import Footer from "./components/comman/footer/Footer";
 import ScrollToTop from "./hooks/ScrollToTop";
+
+// Pages
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ClinicPage from "./pages/ClinicPage";
@@ -13,43 +16,24 @@ import MentorsPage from "./pages/MentorsPage";
 import StudentsPage from "./pages/StudentsPage";
 import GalleryPage from "./pages/GalleryPage";
 
-const pages = [
-  { path: "/", label: "Home", Component: HomePage, published: true },
-  {
-    path: "/about",
-    label: "About Dr. Apurv Mehra",
-    navigationLabel: "About",
-    Component: AboutPage,
-    published: true,
-  },
-  { path: "/clinic", label: "Vidya Jeevan Clinic", Component: ClinicPage, published: true },
-  {
-    path: "/initiatives",
-    label: "His Initiatives",
-    Component: InitiativesPage,
-  },
-  {
-    path: "/mentors",
-    label: "His Inspirations / Mentors",
-    Component: MentorsPage,
-  },
-  { path: "/students", label: "Students", Component: StudentsPage },
-  { path: "/gallery", label: "Gallery", Component: GalleryPage },
-];
-
 export default function App() {
   return (
     <BrowserRouter>
-      <Navbar pages={pages} />
+      <Navbar />
       <ScrollToTop />
-      <main>
-        <Routes>
-          {pages.map(({ path, Component }) => (
-            <Route key={path} path={path} element={<Component />} />
-          ))}
-        </Routes>
-      </main>
-      <Footer pages={pages} />
+
+      <Routes>
+        {/* Main Pages */}
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/clinic" element={<ClinicPage />} />
+        <Route path="/initiatives" element={<InitiativesPage />} />
+        <Route path="/mentors" element={<MentorsPage />} />
+        <Route path="/students" element={<StudentsPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+      </Routes>
+
+      <Footer />
       <ContextCursor />
     </BrowserRouter>
   );
