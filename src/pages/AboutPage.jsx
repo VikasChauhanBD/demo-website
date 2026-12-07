@@ -1,15 +1,253 @@
-import AboutHero from "../components/about/AboutHero";
-import JourneySection from "../components/about/journey/JourneySection";
-import Specialities from "../components/about/specialities/Specialities";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 
-export default function AboutPage() {
+const EASE = [0.16, 1, 0.3, 1];
+
+const VIEW = { once: true, amount: 0.15 };
+
+const lineV = {
+  hidden: { y: "108%" },
+  show: (i) => ({ y: "0%", transition: { duration: 1.1, ease: EASE, delay: i * 0.09 } }),
+};
+
+const MaskLines = ({ lines, className = "", lineClass = "", onLoad = false, delay = 0, as = "h2", testid }) => {
+  const Tag = motion[as];
+  const trigger = onLoad ? { animate: "show" } : { whileInView: "show", viewport: VIEW };
   return (
-    <div className="about-page" id="about">
-      <title>From a Student to a Legend | Dr. Apurv Mehra</title>
-      <AboutHero />
-      <JourneySection>
-        <Specialities />
-      </JourneySection>
+    <Tag className={className} initial="hidden" {...trigger} data-testid={testid} transition={{ delayChildren: delay }}>
+      {lines.map((l, i) => (
+        <span key={i} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+          <motion.span className={`block ${lineClass}`} variants={lineV} custom={i + delay * 10}>{l}</motion.span>
+        </span>
+      ))}
+    </Tag>
+  );
+};
+
+const FadeUp = ({ children, className = "", delay = 0, y = 36, ...rest }) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={VIEW}
+    transition={{ duration: 0.9, ease: EASE, delay }}
+    {...rest}
+  >
+    {children}
+  </motion.div>
+);
+
+const maskV = {
+  hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+  show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.3, ease: EASE } },
+};
+
+const MaskImage = ({ children, className = "" }) => (
+  <motion.div className={className} initial="hidden" whileInView="show" viewport={VIEW}>
+    <motion.div variants={maskV} className="h-full w-full">{children}</motion.div>
+  </motion.div>
+);
+
+const LogoMark = ({ size = 32, stroke = "#FFFFFF", className = "" }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true">
+    <path d="M4 26 L11 6 L18 26 M7.2 17.5 H14.8 M18 26 L23 13 L28 26" fill="none" stroke={stroke} strokeWidth="2.6" strokeLinecap="square" />
+    <rect x="25.5" y="4.5" width="3.5" height="3.5" fill="#00B4F0" />
+  </svg>
+);
+
+const Corner = ({ pos }) => (
+  <span className={`absolute ${pos} h-3 w-3 border-[#00B4F0]`} aria-hidden="true" />
+);
+
+const Placeholder = ({ fig = "00", label = "Photograph", ratio = "aspect-[4/5]", tone = "dark", className = "", testid }) => {
+  const dark = tone === "dark";
+  return (
+    <div
+      data-testid={testid || `placeholder-fig-${fig}`}
+      className={`relative overflow-hidden ${ratio} ${dark ? "bg-[#0E1A24] text-white hatch" : "bg-[#EEF1F3] text-[#05080B] hatch-light"} ${className}`}
+    >
+      <Corner pos="left-3 top-3 border-l border-t" />
+      <Corner pos="right-3 top-3 border-r border-t" />
+      <Corner pos="left-3 bottom-3 border-l border-b" />
+      <Corner pos="right-3 bottom-3 border-r border-b" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.12]">
+        <LogoMark size={96} stroke={dark ? "#FFFFFF" : "#05080B"} />
+      </div>
+      <div className="absolute left-5 top-5 label !text-[11px] opacity-80">FIG. {fig}</div>
+      <div className="absolute right-5 top-5 label !text-[11px] text-[#00B4F0]">Placeholder</div>
+      <div className="absolute bottom-5 left-5 right-5">
+        <div className="label !text-[11px] opacity-70">Replace with real photo</div>
+        <div className="mt-1 text-sm font-medium leading-snug">[ {label} ]</div>
+      </div>
+    </div>
+  );
+};
+
+const TONES = {
+  dark: "bg-[#05080B] text-white",
+  slate: "bg-[#0E1A24] text-white",
+  light: "bg-white text-[#05080B]",
+};
+
+const sub = (tone) => (tone === "light" ? "text-[#05080B]/70" : "text-white/75");
+
+const Section = ({ tone = "dark", className = "", children, testid }) => (
+  <section data-testid={testid} className={`relative overflow-hidden ${TONES[tone]} ${className}`}>
+    <div className="mx-auto max-w-[1600px] px-5 py-24 sm:px-10 lg:py-36">{children}</div>
+  </section>
+);
+
+const Eyebrow = ({ n, children, tone }) => (
+  <p className={`label flex items-center gap-4 ${tone === "light" ? "text-[#05080B]/60" : "text-white/60"}`}>
+    <span className="text-[#00B4F0]">§ {n}</span><span className="h-px w-10 bg-current opacity-40" />{children}
+  </p>
+);
+
+const Arrow = ({ to, href, children, tone = "dark", testid }) => {
+  const cls = `group inline-flex items-center gap-5 border-b-2 border-[#00B4F0] pb-3 text-[13px] font-semibold uppercase tracking-[0.22em] ${tone === "light" ? "text-[#05080B]" : "text-white"}`;
+  const inner = (<>{children}<span className="inline-block transition-transform duration-500 group-hover:translate-x-2">→</span></>);
+  return href ? <a href={href} target="_blank" rel="noreferrer" className={cls} data-testid={testid}>{inner}</a> : <Link to={to} className={cls} data-testid={testid}>{inner}</Link>;
+};
+
+const PageHero = ({ crumb, title, intro, fig, figLabel, index = "01", testid = "page-hero" }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  return (
+    <section ref={ref} data-testid={testid} className="relative overflow-hidden bg-[#05080B] pt-28 text-white lg:min-h-screen lg:pt-36">
+      <div className="grid-ticks absolute inset-0 opacity-60" />
+      <div className="relative mx-auto max-w-[1600px] px-5 pb-16 sm:px-10">
+        <div className="flex items-center justify-between">
+          <p className="label text-white/60"><Link to="/" className="hover:text-white" data-testid="breadcrumb-home">Index</Link> <span className="text-[#00B4F0]">/</span> {crumb}</p>
+          <p className="label hidden text-white/50 sm:block">{index} — drapurv.com</p>
+        </div>
+        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+          <MaskLines onLoad as="h1" className="display relative z-10 text-[16vw] lg:col-span-8 lg:text-[9.5vw]" lines={title} testid="page-hero-title" />
+          <motion.div style={{ y }} className="lg:col-span-4 lg:-ml-24 lg:mt-24">
+            <motion.div initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}>
+              <Placeholder fig={fig} label={figLabel} ratio="aspect-[4/5]" />
+            </motion.div>
+          </motion.div>
+        </div>
+        <FadeUp className="mt-12 grid lg:grid-cols-12" delay={0.4}>
+          <div className="axis-grad mb-8 h-px lg:col-span-12" />
+          <p className="max-w-xl text-lg leading-relaxed text-white/80 lg:col-span-6 lg:col-start-7 lg:text-xl">{intro}</p>
+        </FadeUp>
+      </div>
+    </section>
+  );
+};
+
+const Chapter = ({ n, label, title, children, tone = "light", fig, figLabel, flip = false, ratio = "aspect-[4/5]", cta, testid }) => (
+  <Section tone={tone} testid={testid}>
+    <div className={`grid items-start gap-12 lg:grid-cols-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+      <div className={`lg:col-span-5 ${flip ? "lg:col-start-8" : ""}`}>
+        <MaskImage><Placeholder fig={fig} label={figLabel} ratio={ratio} tone={tone === "light" ? "light" : "dark"} /></MaskImage>
+      </div>
+      <div className={`lg:col-span-6 ${flip ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-7"} lg:pt-16`}>
+        <Eyebrow n={n} tone={tone}>{label}</Eyebrow>
+        <MaskLines className="display mt-8 text-5xl sm:text-6xl lg:text-7xl" lines={title} />
+        <FadeUp className={`mt-8 space-y-5 text-base leading-relaxed sm:text-lg ${sub(tone)}`}>{children}</FadeUp>
+        {cta && <div className="mt-10">{cta}</div>}
+      </div>
+    </div>
+  </Section>
+);
+
+const Statement = ({ n, label, lines, note, tone = "light", testid }) => (
+  <Section tone={tone} testid={testid}>
+    <Eyebrow n={n} tone={tone}>{label}</Eyebrow>
+    <MaskLines className="display mt-12 text-[11vw] lg:text-[7vw]" lines={lines} />
+    {note && <p className={`label mt-12 ${tone === "light" ? "text-[#05080B]/60" : "text-white/60"}`}>{note}</p>}
+  </Section>
+);
+
+const IndexList = ({ items, tone = "dark" }) => (
+  <ul className={`border-t ${tone === "light" ? "border-[#05080B]/15" : "border-white/15"}`}>
+    {items.map((it, i) => (
+      <FadeUp key={it.title} delay={i * 0.05}>
+        <li className={`group grid grid-cols-12 items-baseline gap-4 border-b py-7 transition-colors duration-500 ${tone === "light" ? "border-[#05080B]/15 hover:bg-[#05080B] hover:text-white" : "border-white/15 hover:bg-[#0E1A24]"} sm:px-4`}>
+          <span className="label col-span-2 text-[#00B4F0] sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+          <span className="col-span-10 text-2xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-3 sm:col-span-6 sm:text-4xl">{it.title}</span>
+          <span className="col-span-10 col-start-3 text-[15px] leading-relaxed opacity-75 sm:col-span-5 sm:col-start-auto">{it.text}</span>
+        </li>
+      </FadeUp>
+    ))}
+  </ul>
+);
+
+const MILESTONES = [
+  { y: "[Year]", t: "The medical student", d: "[Where it began — college, first influences, the moment orthopaedics became the calling.]" },
+  { y: "[Year]", t: "Becoming a surgeon", d: "[Postgraduate training in orthopaedics — institutions and mentors to be confirmed.]" },
+  { y: "[Year]", t: "The first classroom", d: "[How teaching started — and how the humour, energy and discipline found an audience.]" },
+  { y: "[Year]", t: "Robotic joint replacement", d: "[Adopting robotic-assisted knee and hip replacement — details to be supplied.]" },
+  { y: "[Year]", t: "Founder", d: "[Vidya Jeevan Clinic, ODD, the Experience Centre and the education platforms.]" },
+  { y: "Now", t: "Surgeon. Educator. Entrepreneur. Mentor.", d: "[Present-day chapter — to be written with Dr. Apurv Mehra.]" },
+];
+
+const Timeline = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  return (
+    <Section tone="dark" testid="about-timeline">
+      <Eyebrow n="02">The journey / Milestones</Eyebrow>
+      <MaskLines className="display mt-8 text-[13vw] lg:text-[7vw]" lines={["From student", <span key="t" className="text-white/40">to surgeon,</span>, "teacher, founder."]} />
+      <div ref={ref} className="relative mt-20 pl-8 lg:pl-0">
+        <div className="absolute left-0 top-0 h-full w-px bg-white/15 lg:left-[33.33%]" />
+        <motion.div style={{ scaleY }} className="absolute left-0 top-0 h-full w-[3px] origin-top axis-grad-v lg:left-[33.33%]" />
+        {MILESTONES.map((m, i) => (
+          <FadeUp key={i} className="relative grid gap-4 border-b border-white/10 py-12 lg:grid-cols-12" >
+            <span className="absolute -left-[38px] top-14 h-3 w-3 bg-[#00B4F0] lg:left-[calc(33.33%-5px)]" />
+            <p className="display text-6xl text-outline-white lg:col-span-3 lg:text-8xl">{m.y}</p>
+            <div className="lg:col-span-6 lg:col-start-6">
+              <p className="label text-[#00B4F0]">Chapter 0{i + 1}</p>
+              <p className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">{m.t}</p>
+              <p className="mt-4 text-white/75">{m.d}</p>
+            </div>
+          </FadeUp>
+        ))}
+      </div>
+    </Section>
+  );
+};
+
+export default function About() {
+  return (
+    <div data-testid="about-page">
+      <PageHero crumb="About" index="02" title={["The person", "behind the", <span key="m" className="text-[#00B4F0]">titles.</span>]} fig="A1" figLabel="Personal portrait — Dr. Apurv Mehra, off-duty"
+        intro="Orthopaedic surgeon, robotic joint replacement specialist, medical educator, mentor, entrepreneur, author and motivational speaker. But first — a person who believes in people." />
+      <Chapter n="01" label="Who he is" tone="light" fig="A2" figLabel="Candid — lecture hall, mid-sentence" title={["Bold.", "Disciplined.", "Approachable."]}>
+        <p>Medical students know him for his strong personality, his unique and humorous teaching style, and his ability to connect on a personal level. Patients know him for listening, communicating clearly and treating them with kindness and transparency.</p>
+        <p>[Personal narrative paragraph — to be written with Dr. Apurv Mehra.]</p>
+      </Chapter>
+      <Timeline />
+      <Section tone="slate" testid="about-achievements">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4"><Eyebrow n="03">Achievements</Eyebrow><p className="mt-6 text-white/70">Only verified achievements will be listed. Bracketed items are placeholders.</p></div>
+          <div className="lg:col-span-8"><IndexList items={[
+            { title: "[Award / Honour]", text: "[Awarding body, year]" },
+            { title: "[Publication / Book]", text: "[Publisher, year]" },
+            { title: "[Speaking]", text: "[Conference or institution, year]" },
+            { title: "[Academic role]", text: "[Institution, year]" },
+          ]} /></div>
+        </div>
+      </Section>
+      <Chapter n="04" label="Specialisation" tone="light" flip fig="A3" figLabel="Theatre — robotic-assisted knee replacement" ratio="aspect-[4/3]" title={["Robotic knee", "& hip replacement."]}
+        cta={<Arrow to="/vidya-jeevan-clinic" tone="light" testid="about-cta-clinic">Explore my medical practice</Arrow>}>
+        <p>An orthopaedic surgeon specialising in robotic joint replacement — combining precision technology with honest, unhurried conversations about what each patient actually needs.</p>
+      </Chapter>
+      <Statement n="05" tone="dark" label="Philosophy — medicine, teaching, life" note="[Philosophy statements to be approved by Dr. Apurv Mehra]"
+        lines={["Heal with honesty.", <span key="2" className="text-[#00B4F0]">Teach with joy.</span>, <span key="3" className="text-outline-white">Live with discipline.</span>]} />
+      <Section tone="light">
+        <div className="grid gap-6 sm:grid-cols-3">
+          <Placeholder fig="A4" label="Family / personal moment" tone="light" ratio="aspect-[3/4]" />
+          <Placeholder fig="A5" label="Teaching — students laughing" tone="light" ratio="aspect-[3/4]" className="sm:mt-24" />
+          <Placeholder fig="A6" label="Speaking on stage" tone="light" ratio="aspect-[3/4]" className="sm:mt-10" />
+        </div>
+      </Section>
     </div>
   );
 }

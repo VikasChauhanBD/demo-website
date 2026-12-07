@@ -1,78 +1,14 @@
-.home-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  background: var(--color-canvas);
-  color: var(--color-ink);
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 6rem;
+  background: var(--ink);
+  color: #fff;
 }
 
-.home-banner-portrait {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  aspect-ratio: 1.08;
-  object-fit: cover;
-  object-position: center 40%;
-}
-
-.home-banner-content {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  padding: clamp(2rem, 6vw, 7rem);
-  text-align: center;
-}
-
-.home-banner h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 5.5vw, 6rem);
-  line-height: 1.02;
-  letter-spacing: -0.07em;
-}
-
-.home-banner hr {
-  width: 4rem;
-  margin: clamp(1.25rem, 3vw, 2.25rem) 0;
-  border: 0;
-  border-top: 2px solid var(--color-accent-line);
-}
-
-.home-banner-intro {
-  max-width: 34ch;
-  font-size: clamp(1.05rem, 1.55vw, 1.4rem);
-  font-style: italic;
-  line-height: 1.6;
-}
-
-.home-banner-credentials {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-}
-
-.home-banner-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1.25rem;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.home-banner-actions .portfolio-button {
-  margin-top: 0;
-}
-
-@media (max-width: 767px) {
-  .home-banner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home-banner-portrait {
-    height: auto;
-    aspect-ratio: 4 / 3;
-  }
-
-  .home-banner-content {
-    padding: 2.5rem 1.25rem;
+@media (min-width: 1024px) {
+  .home-hero {
+    height: 112vh;
+    min-height: 820px;
   }
 }

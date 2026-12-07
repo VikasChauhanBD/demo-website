@@ -1,75 +1,33 @@
-export const conceptualOrthopedicsWebsite =
-  "https://conceptualorthopedics.com/";
 
-export const projects = [
-  {
-    id: "clinic",
-    name: "Vidya Jeevan Orthopedics Clinic",
-    shortName: "Vidya Jeevan Clinic",
-    to: "/clinic",
-    website: "https://drapurv.com/#vidya-jeevan-clinic",
-    description:
-      "Dr. Mehra’s Delhi practice for orthopedic consultations, joint replacement and rehabilitation.",
-    image: "clinic.png",
-    imageAlt: "Dr. Mehra at Vidya Jeevan Clinic",
-    logo: "experience-logo.webp",
-  },
-  {
-    id: "odd",
-    name: "Ortho Dhoom Dhadaka",
-    shortName: "ODD",
-    to: "/initiatives#odd",
-    website: "https://asset.ejaypee.com/TOC-new/9789352703463.pdf#page=7",
-    description:
-      "An independent lecture series that brought Dr. Mehra’s orthopedics teaching to medical students across India.",
-    image: "odd.jpg",
-    imageAlt: "Dr. Mehra teaching a live orthopedics class",
-    logoURL:
-      "https://conceptualorthopedics.com/wp-content/uploads/2025/08/CO-logo.webp",
-    logoAlt: "Believers Destination, organiser of Ortho Dhoom Dhadaka",
-  },
-  {
-    id: "experience",
-    name: "Vidya Jeevan Experience Centre",
-    to: "/initiatives#vj-experience-centre",
-    website: "https://vidyajeevan.com/",
-    description:
-      "A campus in Greater Noida where medical aspirants come together for in-person teaching and focused preparation.",
-    image: "experience-campus.jpg",
-    imageAlt: "From the Vidya Jeevan Experience Centre campus gallery",
-    logo: "experience-logo.webp",
-  },
-  {
-    id: "econceptual",
-    name: "Conceptual Orthopedics",
-    to: "/initiatives#econceptual",
-    website: conceptualOrthopedicsWebsite,
-    description:
-      "An education platform for orthopedic residents and practitioners, with clinical case discussions, lectures and mentorship.",
-    image: "econceptual.webp",
-    imageAlt: "eConceptual learning platform",
-    logo: "econceptual-logo.png",
-  },
-  {
-    id: "corebtr",
-    name: "CoreBTR",
-    to: "/initiatives#corebtr",
-    website: "https://corebtr.com/",
-    description:
-      "A concept-based revision platform for medical entrance exams, with Dr. Zainab Vora, Dr. Ravi Sharma and Dr. Apurv Mehra.",
-    image: "corebtr-platform.png",
-    imageAlt: "CoreBTR mobile app",
-    logo: "corebtr-logo.webp",
-  },
-  {
-    id: "pharma",
-    name: "Pharma by GRG",
-    to: "/initiatives#pharmabygrg",
-    website: "https://pharmacologybydrgrg.com/",
-    description:
-      "Pharmacology teaching and exam preparation led by Dr. Gobind Rai Garg.",
-    image: "pharma-educator.png",
-    imageAlt: "Dr. Gobind Rai Garg, founder of Pharma by GRG",
-    logo: "pharma-logo.png",
-  },
+
+export const LINKS = {
+  corebtr: "https://corebtr.com",
+  econceptual: "https://econceptual.com",
+  vidyaJeevan: null,
+  pharmacology: null,
+};
+
+export const VENTURES = [
+  { n: "01", slug: "clinic", to: "/vidya-jeevan-clinic", name: "Vidya Jeevan Clinic", short: "VJ Clinic", tag: "Healthcare", line: "His orthopaedic healthcare initiative.", fig: "Clinic interior / consultation" },
+  { n: "02", slug: "odd", to: "/odd", name: "ODD", short: "ODD", tag: "Education × Motivation", line: "His educational and motivational initiative.", fig: "ODD session / audience" },
+  { n: "03", slug: "experience", to: "/vidya-jeevan-experience-centre", name: "Vidya Jeevan Experience Centre", short: "VJ Experience Centre", tag: "Learning Environment", line: "A learning environment built around his educational vision and the contribution of his father, Mr. Arun Mehra.", fig: "Experience Centre space" },
+  { n: "04", slug: "econceptual", to: "/econceptual", name: "eConceptual", short: "eConceptual", tag: "PG Medical Education", line: "A medical education ecosystem for postgraduate residents.", fig: "eConceptual platform / lecture" },
+  { n: "05", slug: "corebtr", to: "/corebtr", name: "CoreBTR", short: "CoreBTR", tag: "Learning & Revision", line: "A medical learning and revision platform associated with Dr. Zainab Vora and Dr. Ravi Sharma.", fig: "CoreBTR educators" },
+  { n: "06", slug: "grg", to: "/pharmacology-by-dr-grg", name: "Pharmacology by Dr. GRG", short: "Pharmacology · Dr. GRG", tag: "Specialised Learning", line: "A specialised Pharmacology learning platform.", fig: "Pharmacology classroom" },
+];
+
+export const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { work: true, label: "My Work" },
+  { to: "/students", label: "Students" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/contact", label: "Contact" },
+];
+
+export const SOCIALS = [
+  { label: "Instagram", href: "#" },
+  { label: "YouTube", href: "#" },
+  { label: "LinkedIn", href: "#" },
+  { label: "X / Twitter", href: "#" },
 ];

@@ -1,19 +1,23 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import Lenis from "lenis";
 
-export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+export const SmoothScroll = () => {
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const target = hash && document.getElementById(hash.slice(1));
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    window.__lenis = lenis;
+    let id;
+    const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };
+    id = requestAnimationFrame(raf);
+    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null; };
+  }, []);
 
-    if (target) {
-      target.scrollIntoView();
-      return;
-    }
-
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
 
   return null;
-}
+};
