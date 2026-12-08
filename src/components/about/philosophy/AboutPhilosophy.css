@@ -1,0 +1,19 @@
+.about-philosophy-heading {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2rem, 9vw, 7rem);
+}
+
+.about-philosophy-accent {
+  color: var(--cyan);
+}
+
+.about-philosophy-note {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  color: rgb(255 255 255 / 60%);
+}
+
+@media (min-width: 64rem) {
+  .about-philosophy-heading {
+    font-size: min(7vw, 7rem);
+  }
+}

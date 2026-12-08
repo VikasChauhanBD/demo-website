@@ -1,0 +1,189 @@
+.about-container {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  background-color: var(--ink);
+}
+
+.about-section-content {
+  padding-block: clamp(4rem, 9vw, 9rem);
+}
+
+.about-tone-slate {
+  background-color: var(--slate);
+}
+
+.about-tone-light {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+.about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgb(255 255 255 / 60%);
+}
+
+.about-tone-light .about-eyebrow {
+  color: rgb(5 8 11 / 60%);
+}
+
+.about-eyebrow::before {
+  flex: 0 0 1.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  content: "";
+}
+
+.about-line-mask,
+.about-line {
+  display: block;
+}
+
+.about-line-mask {
+  overflow: hidden;
+  margin-bottom: -0.06em;
+  padding-bottom: 0.06em;
+}
+
+.about-mask-image {
+  width: 100%;
+  height: 100%;
+}
+
+.about-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--about-photo-ratio);
+}
+
+.about-photo-dark {
+  background-color: var(--slate);
+  color: var(--paper);
+}
+
+.about-photo-light {
+  background-color: #eef1f3;
+  color: var(--ink);
+}
+
+.about-photo-corner {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: solid var(--cyan);
+  border-width: 0;
+}
+
+.about-photo-corner-top-left {
+  inset: 0.75rem auto auto 0.75rem;
+  border-width: 1px 0 0 1px;
+}
+
+.about-photo-corner-top-right {
+  inset: 0.75rem 0.75rem auto auto;
+  border-width: 1px 1px 0 0;
+}
+
+.about-photo-corner-bottom-left {
+  inset: auto auto 0.75rem 0.75rem;
+  border-width: 0 0 1px 1px;
+}
+
+.about-photo-corner-bottom-right {
+  inset: auto 0.75rem 0.75rem auto;
+  border-width: 0 1px 1px 0;
+}
+
+.about-photo-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 33.33%;
+  background: linear-gradient(to top, rgb(0 0 0 / 30%), transparent);
+}
+
+.about-photo-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  opacity: 0.12;
+}
+
+.about-photo-content {
+  position: absolute;
+  inset: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 0.25rem;
+}
+
+.about-photo-content img {
+  display: block;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.about-photo-caption {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.375;
+}
+
+.about-chapter {
+  display: grid;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 3rem);
+}
+
+.about-chapter-heading {
+  margin-top: 2rem;
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+  overflow-wrap: anywhere;
+}
+
+.about-chapter-body {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.625;
+  color: rgb(5 8 11 / 70%);
+}
+
+.about-chapter-cta {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .about-chapter {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .about-chapter-image {
+    grid-column: 1 / span 5;
+  }
+
+  .about-chapter-copy {
+    grid-column: 7 / span 6;
+    padding-top: 4rem;
+  }
+
+  .about-chapter-reversed .about-chapter-image {
+    grid-column: 8 / span 5;
+  }
+
+  .about-chapter-reversed .about-chapter-copy {
+    grid-area: 1 / 1 / auto / span 6;
+  }
+}

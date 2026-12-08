@@ -1,0 +1,25 @@
+.about-specialisation {
+  --about-photo-ratio: 4 / 3;
+}
+
+.about-specialisation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--cyan);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-specialisation-link span {
+    transition: translate 500ms;
+  }
+
+  .about-specialisation-link:is(:hover, :focus-visible) span {
+    translate: 0.5rem 0;
+  }
+}

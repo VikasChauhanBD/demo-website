@@ -1,210 +1,208 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
 import logo from "../../../assets/images/logo.png";
 import { NAV, VENTURES } from "../../../data/projects";
 import "./Navbar.css";
 
-const EASE = [0.16, 1, 0.3, 1];
+const MAIN_LINKS = NAV.filter(({ work }) => !work);
+const SCROLL_DOWN_HIDE_OFFSET = 240;
+const SOLID_HEADER_OFFSET = 40;
 
-const itemCls = ({ isActive }) =>
-  `label !text-[12px] relative py-2 transition-colors duration-300 hover:text-white ${isActive ? "text-white" : "text-white/70"}`;
-
-const ActiveDot = ({ on }) =>
-  on ? (
-    <motion.span
-      layoutId="nav-dot"
-      className="absolute -bottom-1 left-0 h-[2px] w-full bg-[#00B4F0]"
-    />
-  ) : null;
-
-const WorkPanel = ({ onClose }) => (
-  <motion.div
-    initial={{ clipPath: "inset(0 0 100% 0)" }}
-    animate={{ clipPath: "inset(0 0 0% 0)" }}
-    exit={{ clipPath: "inset(0 0 100% 0)" }}
-    transition={{ duration: 0.6, ease: EASE }}
-    className="absolute left-0 right-0 top-full border-b border-white/10 bg-[#05080B]"
-    data-testid="nav-work-panel"
-  >
-    <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 px-10 py-12">
-      <div className="col-span-4">
-        <p className="label text-[#00B4F0]">My Work / Index</p>
-        <p className="display mt-6 text-5xl">
-          Six expressions.
-          <br />
-          <span className="text-white/50">One purpose.</span>
-        </p>
+function WorkPanel({ open, onClose }) {
+  return (
+    <div
+      id="navbar-work-panel"
+      className="navbar-work-panel"
+      data-testid={open ? "nav-work-panel" : undefined}
+      data-open={open}
+      inert={!open}
+    >
+      <div className="navbar-work-layout">
+        <div>
+          <p className="label navbar-work-index">My Work / Index</p>
+          <p className="display navbar-work-title">
+            Six expressions.<br />
+            <span>One purpose.</span>
+          </p>
+        </div>
+        <ul className="navbar-work-list">
+          {VENTURES.map(({ slug, to, n, name }) => (
+            <li key={slug}>
+              <Link
+                to={to}
+                onClick={onClose}
+                data-testid={`nav-work-${slug}`}
+                className="navbar-work-link"
+              >
+                <span className="label navbar-work-number">{n}</span>
+                <span className="navbar-work-name">{name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="col-span-8 grid grid-cols-2 border-t border-white/10">
-        {VENTURES.map((v) => (
-          <li key={v.slug} className="border-b border-white/10 odd:border-r">
+    </div>
+  );
+}
+
+function MobileMenu({ open, onClose }) {
+  return (
+    <div
+      id="navbar-mobile-menu"
+      className="navbar-mobile-menu"
+      data-testid={open ? "mobile-menu" : undefined}
+      data-open={open}
+      inert={!open}
+    >
+      <nav className="navbar-mobile-links" aria-label="Mobile navigation">
+        {MAIN_LINKS.map(({ to, label }, index) => (
+          <NavLink
+            key={to}
+            to={to}
+            end
+            onClick={onClose}
+            data-testid={`mobile-nav-${label.toLowerCase()}`}
+            className="display navbar-mobile-link"
+          >
+            <span className="label navbar-mobile-number" aria-hidden="true">
+              0{index + 1}
+            </span>
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+
+      <p className="label navbar-mobile-work-title">My Work</p>
+      <ul className="navbar-mobile-work-list">
+        {VENTURES.map(({ slug, to, n, name }) => (
+          <li key={slug}>
             <Link
-              to={v.to}
+              to={to}
               onClick={onClose}
-              data-testid={`nav-work-${v.slug}`}
-              className="group flex items-baseline gap-5 px-6 py-5 transition-colors duration-300 hover:bg-[#0E1A24]"
+              data-testid={`mobile-work-${slug}`}
+              className="navbar-mobile-work-link"
             >
-              <span className="label text-[#00B4F0]">{v.n}</span>
-              <span className="text-2xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-2">
-                {v.name}
-              </span>
+              <span className="label navbar-mobile-number">{n}</span>
+              {name}
             </Link>
           </li>
         ))}
       </ul>
     </div>
-  </motion.div>
-);
+  );
+}
 
-const MobileMenu = ({ onClose }) => (
-  <motion.div
-    initial={{ clipPath: "circle(0% at 92% 4%)" }}
-    animate={{ clipPath: "circle(150% at 92% 4%)" }}
-    exit={{ clipPath: "circle(0% at 92% 4%)" }}
-    transition={{ duration: 0.7, ease: EASE }}
-    className="fixed inset-0 z-[70] overflow-y-auto bg-[#05080B] px-6 pb-12 pt-24 lg:hidden"
-    data-testid="mobile-menu"
-  >
-    <nav className="flex flex-col">
-      {NAV.filter((n) => !n.work).map((n, i) => (
-        <NavLink
-          key={n.to}
-          to={n.to}
-          end
-          onClick={onClose}
-          data-testid={`mobile-nav-${n.label.toLowerCase()}`}
-          className={({ isActive }) =>
-            `display border-b border-white/10 py-3 text-5xl ${isActive ? "text-[#00B4F0]" : "text-white"}`
-          }
-        >
-          <span className="label mr-4 align-middle !text-[11px] text-white/50">
-            0{i + 1}
-          </span>
-          {n.label}
-        </NavLink>
-      ))}
-    </nav>
-    <p className="label mt-10 text-[#00B4F0]">My Work</p>
-    <div className="mt-3 flex flex-col">
-      {VENTURES.map((v) => (
-        <Link
-          key={v.slug}
-          to={v.to}
-          onClick={onClose}
-          data-testid={`mobile-work-${v.slug}`}
-          className="flex items-baseline gap-4 border-b border-white/10 py-4 text-xl"
-        >
-          <span className="label !text-[11px] text-white/50">{v.n}</span>
-          {v.name}
-        </Link>
-      ))}
-    </div>
-  </motion.div>
-);
+export function Navbar() {
+  const { pathname, key } = useLocation();
+  const [scroll, setScroll] = useState({ hidden: false, solid: false });
+  const [menu, setMenu] = useState(null);
+  const [menuLocation, setMenuLocation] = useState(key);
+  const workButton = useRef(null);
+  const mobileButton = useRef(null);
 
-export const Navbar = () => {
-  const { pathname } = useLocation();
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [solid, setSolid] = useState(false);
-  const [work, setWork] = useState(false);
-  const [mobile, setMobile] = useState(false);
-  const inWork = VENTURES.some((v) => v.to === pathname);
+  if (menuLocation !== key) {
+    setMenuLocation(key);
+    setMenu(null);
+  }
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 240 && !work);
-    setSolid(y > 40);
-  });
+  const workOpen = menu === "work";
+  const mobileOpen = menu === "mobile";
+  const inWork = VENTURES.some(({ to }) => to === pathname);
+  const closeMenu = () => setMenu(null);
 
   useEffect(() => {
-    setWork(false);
-    setMobile(false);
-  }, [pathname]);
+    let previousY = Math.max(0, window.scrollY);
+
+    function updateHeader() {
+      const y = Math.max(0, window.scrollY);
+      const hidden = y > previousY && y > SCROLL_DOWN_HIDE_OFFSET;
+      const solid = y > SOLID_HEADER_OFFSET;
+      previousY = y;
+      setScroll((current) => (
+        current.hidden === hidden && current.solid === solid ? current : { hidden, solid }
+      ));
+    }
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
+  function handleEscape(event) {
+    if (event.key !== "Escape" || !menu) return;
+    event.preventDefault();
+    (workOpen ? workButton : mobileButton).current?.focus();
+    closeMenu();
+  }
 
   return (
-    <>
-      <motion.header
-        animate={{ y: hidden ? "-100%" : "0%" }}
-        transition={{ duration: 0.5, ease: EASE }}
-        onMouseLeave={() => setWork(false)}
-        className={`fixed inset-x-0 top-0 z-[80] text-white transition-colors duration-500 ${solid || work ? "bg-[#05080B]/95 border-b border-white/10" : "bg-transparent"}`}
-        data-testid="site-header"
-      >
-        <div className="navbar-container">
-          <Link
-            to="/"
-            data-testid="nav-logo"
-            aria-label="Apurv Mehra home"
-            className="flex items-center gap-3"
-          >
-            <img src={logo} alt="" width={253} height={278} className="h-auto w-14" />
-          </Link>
-          <nav className="hidden items-center gap-9 lg:flex">
-            {NAV.map((n) =>
-              n.work ? (
-                <button
-                  key="work"
-                  onMouseEnter={() => setWork(true)}
-                  onClick={() => setWork((w) => !w)}
-                  data-testid="nav-my-work"
-                  className={`label !text-[12px] relative flex items-center gap-2 py-2 hover:text-white ${work || inWork ? "text-white" : "text-white/70"}`}
-                >
-                  My Work <ActiveDot on={inWork} />
-                </button>
-              ) : (
-                <NavLink
-                  key={n.to}
-                  to={n.to}
-                  end
-                  className={itemCls}
-                  data-testid={`nav-${n.label.toLowerCase()}`}
-                  onMouseEnter={() => setWork(false)}
-                >
-                  {({ isActive }) => (
-                    <>
-                      {n.label}
-                      <ActiveDot on={isActive} />
-                    </>
-                  )}
-                </NavLink>
-              ),
-            )}
-          </nav>
-          <Link
-            to="/contact"
-            data-testid="nav-book-cta"
-            className="hidden bg-[#00B4F0] px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#05080B] transition-colors duration-300 hover:bg-white lg:block"
-          >
-            Book a consult
-          </Link>
-          <button
-            onClick={() => setMobile((m) => !m)}
-            data-testid="mobile-menu-toggle"
-            aria-label="Menu"
-            className="relative z-[90] flex h-11 w-11 flex-col items-center justify-center gap-[6px] lg:hidden"
-          >
-            <span
-              className={`block h-[2px] w-7 bg-white transition-transform duration-500 ${mobile ? "translate-y-[4px] rotate-45" : ""}`}
-            />
-            <span
-              className={`block h-[2px] w-7 bg-[#00B4F0] transition-transform duration-500 ${mobile ? "-translate-y-[4px] -rotate-45" : ""}`}
-            />
-          </button>
-        </div>
-        <AnimatePresence>
-          {work && <WorkPanel onClose={() => setWork(false)} />}
-        </AnimatePresence>
-      </motion.header>
-      <AnimatePresence>
-        {mobile && <MobileMenu onClose={() => setMobile(false)} />}
-      </AnimatePresence>
-    </>
+    <header
+      className="site-navbar"
+      data-testid="site-header"
+      data-hidden={scroll.hidden && !menu}
+      data-solid={scroll.solid || Boolean(menu)}
+      onMouseLeave={() => {
+        if (workOpen && !document.activeElement?.closest("#navbar-work-panel")) closeMenu();
+      }}
+      onKeyDown={handleEscape}
+    >
+      <div className="navbar-container">
+        <Link to="/" data-testid="nav-logo" aria-label="Apurv Mehra home" onClick={closeMenu}>
+          <img className="navbar-logo" src={logo} alt="" width={253} height={278} />
+        </Link>
+
+        <nav className="navbar-desktop-links" aria-label="Main navigation">
+          {NAV.map(({ label, to, work }) =>
+            work ? (
+              <button
+                key="work"
+                ref={workButton}
+                type="button"
+                onMouseEnter={() => setMenu("work")}
+                onClick={() => setMenu(workOpen ? null : "work")}
+                data-testid="nav-my-work"
+                data-current={inWork}
+                className="label navbar-link"
+                aria-expanded={workOpen}
+                aria-controls="navbar-work-panel"
+              >
+                My Work
+              </button>
+            ) : (
+              <NavLink
+                key={to}
+                to={to}
+                end
+                className="label navbar-link"
+                data-testid={`nav-${label.toLowerCase()}`}
+                onMouseEnter={closeMenu}
+                onClick={closeMenu}
+              >
+                {label}
+              </NavLink>
+            ),
+          )}
+        </nav>
+
+        <Link to="/contact" data-testid="nav-book-cta" className="navbar-book-link" onClick={closeMenu}>
+          Book a consult
+        </Link>
+        <button
+          ref={mobileButton}
+          type="button"
+          onClick={() => setMenu(mobileOpen ? null : "mobile")}
+          data-testid="mobile-menu-toggle"
+          className="navbar-menu-toggle"
+          aria-label={mobileOpen ? "Close menu" : "Menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="navbar-mobile-menu"
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
+      </div>
+      <WorkPanel open={workOpen} onClose={closeMenu} />
+      <MobileMenu open={mobileOpen} onClose={closeMenu} />
+    </header>
   );
-};
+}

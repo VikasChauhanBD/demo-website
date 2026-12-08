@@ -4,10 +4,14 @@ import "./QuoteSection.css";
 const QUOTE_LINES = [
   ["opening", "Teri Kismat Da Likha Tere Toh Koi Kho Nahin Sakda"],
   ["accent", "Tu Karam Kara Chal Bande Je usdi Mehere Hove"],
-  ["closing", "Ta Tenu O Vi Mil Jauga Jo Tera Ho Nahin Sakda"],];
+  ["closing", "Ta Tenu O Vi Mil Jauga Jo Tera Ho Nahin Sakda"],
+];
 
 const lineVariants = {
-  hidden: (index) => ({ x: index % 2 === 0 ? "-110%" : "110%", opacity: 0 }),
+  hidden: (index) => ({
+    x: index % 2 === 0 ? "-110%" : "110%",
+    opacity: 0,
+  }),
   visible: (index) => ({
     x: "0%",
     opacity: 1,

@@ -22,13 +22,11 @@
 
 .ventures-touch-preview {
   margin-top: 1.5rem;
-  margin-inline: -0.5rem;
+  aspect-ratio: 5 / 4;
 }
 
-.ventures-image-frame {
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
+.ventures-row:nth-child(even) .ventures-touch-preview {
+  aspect-ratio: 3 / 2;
 }
 
 .ventures-preview-image {
@@ -49,7 +47,7 @@
   margin-inline: auto;
   max-width: 1600px;
   padding-inline: 1.25rem;
-  padding-block: 7rem;
+  padding-block: clamp(3.5rem, 10vw, 7rem);
 }
 
 .ventures-header {
@@ -72,7 +70,7 @@
 }
 
 .ventures-list {
-  margin-top: 5rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
   border-top-width: 1px;
   border-color: rgb(255 255 255 / 0.15);
 }
@@ -87,12 +85,14 @@
 .ventures-hover-frame {
   position: absolute;
   width: min(26rem, 65svh);
+  aspect-ratio: 3 / 4;
   translate: -50% -50%;
   opacity: 0.55;
 }
 
 .ventures-hover-frame-wide {
   width: min(31rem, 95svh);
+  aspect-ratio: 4 / 3;
 }
 
 @media (min-width: 1024px) {
@@ -113,7 +113,7 @@
   }
 
   .ventures-heading {
-    font-size: 6rem;
+    font-size: clamp(4rem, 6vw, 6rem);
   }
 
   .ventures-introduction {
@@ -197,7 +197,7 @@
   }
 }
 
-@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ventures-touch-preview {
     display: none;
   }
@@ -214,5 +214,79 @@
 @media (prefers-reduced-motion: reduce) {
   .ventures-row::after {
     transition: none;
+  }
+}
+
+.ventures-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgb(255 255 255 / 60%);
+}
+
+.ventures-eyebrow::before {
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  content: "";
+}
+
+.ventures-heading-mask,
+.ventures-heading-mask > span {
+  display: block;
+}
+
+.ventures-heading-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ventures-placeholder {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+  height: 100%;
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+  background-color: var(--slate);
+  color: var(--paper);
+}
+
+.ventures-placeholder .label {
+  font-size: 0.6875rem;
+}
+
+.ventures-placeholder-tag {
+  color: var(--cyan);
+}
+
+.ventures-placeholder-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  opacity: 0.12;
+}
+
+.ventures-placeholder-caption {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ventures-heading[data-reveal="visible"] .ventures-heading-mask > span {
+    animation: home-rise-in 1.1s var(--home-animation-ease) both;
+  }
+
+  .ventures-heading[data-reveal="visible"] .ventures-heading-mask:nth-child(2) > span {
+    animation-delay: 90ms;
+  }
+
+  .ventures-heading[data-reveal="visible"] .ventures-heading-mask:nth-child(3) > span {
+    animation-delay: 180ms;
   }
 }

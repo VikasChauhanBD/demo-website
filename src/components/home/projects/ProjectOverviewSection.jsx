@@ -11,55 +11,6 @@ import "./ProjectOverviewSection.css";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const VIEW = { once: true, amount: 0.15 };
-
-const lineV = {
-  hidden: { y: "108%" },
-  show: (i) => ({
-    y: "0%",
-    transition: { duration: 1.1, ease: EASE, delay: i * 0.09 },
-  }),
-};
-
-const MaskLines = ({
-  lines,
-  className = "",
-  lineClass = "",
-  onLoad = false,
-  delay = 0,
-  as = "h2",
-  testid,
-}) => {
-  const Tag = motion[as];
-  const trigger = onLoad
-    ? { animate: "show" }
-    : { whileInView: "show", viewport: VIEW };
-  return (
-    <Tag
-      className={className}
-      initial="hidden"
-      {...trigger}
-      data-testid={testid}
-      transition={{ delayChildren: delay }}
-    >
-      {lines.map((l, i) => (
-        <span
-          key={i}
-          className="block overflow-hidden pb-[0.06em] -mb-[0.06em]"
-        >
-          <motion.span
-            className={`block ${lineClass}`}
-            variants={lineV}
-            custom={i + delay * 10}
-          >
-            {l}
-          </motion.span>
-        </span>
-      ))}
-    </Tag>
-  );
-};
-
 const LogoMark = ({ size = 32, stroke = "#FFFFFF", className = "" }) => (
   <svg
     width={size}
@@ -79,81 +30,38 @@ const LogoMark = ({ size = 32, stroke = "#FFFFFF", className = "" }) => (
   </svg>
 );
 
-const Corner = ({ pos }) => (
-  <span
-    className={`absolute ${pos} h-3 w-3 border-[#00B4F0]`}
-    aria-hidden="true"
-  />
-);
-
-const Placeholder = ({
-  fig = "00",
-  label = "Photograph",
-  ratio = "aspect-[4/5]",
-  tone = "dark",
-  className = "",
-  testid,
-}) => {
-  const dark = tone === "dark";
+function PreviewPlaceholder({ figure, label }) {
   return (
-    <div
-      data-testid={testid || `placeholder-fig-${fig}`}
-      className={`relative overflow-hidden ${ratio} ${dark ? "bg-[#0E1A24] text-white hatch" : "bg-[#EEF1F3] text-[#05080B] hatch-light"} ${className}`}
-    >
-      <Corner pos="left-3 top-3 border-l border-t" />
-      <Corner pos="right-3 top-3 border-r border-t" />
-      <Corner pos="left-3 bottom-3 border-l border-b" />
-      <Corner pos="right-3 bottom-3 border-r border-b" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent" />
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.12]">
-        <LogoMark size={96} stroke={dark ? "#FFFFFF" : "#05080B"} />
-      </div>
-      <div className="absolute left-5 top-5 label !text-[11px] opacity-80">
-        FIG. {fig}
-      </div>
-      <div className="absolute right-5 top-5 label !text-[11px] text-[#00B4F0]">
-        Placeholder
-      </div>
-      <div className="absolute bottom-5 left-5 right-5">
-        <div className="label !text-[11px] opacity-70">
-          Replace with real photo
-        </div>
-        <div className="mt-1 text-sm font-medium leading-snug">[ {label} ]</div>
+    <div className="ventures-placeholder hatch" data-testid={`placeholder-fig-${figure}`}>
+      <span className="label ventures-placeholder-number">FIG. {figure}</span>
+      <span className="label ventures-placeholder-tag">Placeholder</span>
+      <LogoMark size={96} className="ventures-placeholder-mark" />
+      <div className="ventures-placeholder-caption">
+        <p className="label">Replace with real photo</p>
+        <p>[ {label} ]</p>
       </div>
     </div>
   );
-};
+}
 
-const Eyebrow = ({ children, tone }) => (
-  <p
-    className={`label flex items-center gap-4 ${tone === "light" ? "text-[#05080B]/60" : "text-white/60"}`}
-  >
-    <span className="h-px w-10 bg-current opacity-40" />
-    {children}
-  </p>
-);
-
-const VenturePreview = ({ venture, ratio, loading }) => {
+function VenturePreview({ venture, loading }) {
   const [failedImage, setFailedImage] = useState(null);
-  const figure = `05.${venture.n}`;
 
   if (!venture.image || failedImage === venture.image) {
-    return <Placeholder fig={figure} label={venture.fig} ratio={ratio} />;
+    return <PreviewPlaceholder figure={`05.${venture.n}`} label={venture.fig} />;
   }
 
   return (
-    <div className={`ventures-image-frame ${ratio}`}>
-      <img
-        className="ventures-preview-image"
-        src={venture.image}
-        alt={venture.fig}
-        loading={loading}
-        decoding="async"
-        onError={() => setFailedImage(venture.image)}
-      />
-    </div>
+    <img
+      className="ventures-preview-image"
+      src={venture.image}
+      alt={venture.fig}
+      loading={loading}
+      decoding="async"
+      onError={() => setFailedImage(venture.image)}
+    />
   );
-};
+}
 
 const VentureRow = ({ venture, index, onPreview, onClearPreview }) => (
   <Link
@@ -179,11 +87,7 @@ const VentureRow = ({ venture, index, onPreview, onClearPreview }) => (
       </div>
     </div>
     <div className="ventures-touch-preview">
-      <VenturePreview
-        venture={venture}
-        ratio={index % 2 ? "aspect-[3/2]" : "aspect-[5/4]"}
-        loading="lazy"
-      />
+      <VenturePreview venture={venture} loading="lazy" />
     </div>
   </Link>
 );
@@ -201,7 +105,7 @@ export const Ventures = () => {
   const openPreview = (index, event) => {
     if (
       !window.matchMedia(
-        "(min-width: 64rem) and (hover: hover) and (pointer: fine)",
+        "(min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
       ).matches
     ) {
       return;
@@ -224,17 +128,14 @@ export const Ventures = () => {
       <div className="ventures-container">
         <div className="ventures-header">
           <div className="ventures-heading-column">
-            <Eyebrow>Projects & Ventures</Eyebrow>
-            <MaskLines
-              className="display ventures-heading"
-              lines={[
-                "More than",
-                "a profession.",
-                <span key="m" className="text-axis">
-                  A purpose in motion.
-                </span>,
-              ]}
-            />
+            <p className="label ventures-eyebrow">Projects &amp; Ventures</p>
+            <h2 className="display ventures-heading" data-reveal>
+              <span className="ventures-heading-mask"><span>More than</span></span>
+              <span className="ventures-heading-mask"><span>a profession.</span></span>
+              <span className="ventures-heading-mask">
+                <span className="text-axis">A purpose in motion.</span>
+              </span>
+            </h2>
           </div>
           <p className="ventures-introduction">
             Six ventures. Each a different expression of one belief — that
@@ -269,10 +170,7 @@ export const Ventures = () => {
               transition={{ duration: 0.6, ease: EASE }}
               className={`ventures-hover-frame${active % 2 ? " ventures-hover-frame-wide" : ""}`}
             >
-              <VenturePreview
-                venture={venture}
-                ratio={active % 2 ? "aspect-[4/3]" : "aspect-[3/4]"}
-              />
+              <VenturePreview venture={venture} />
             </motion.div>
           )}
         </AnimatePresence>
