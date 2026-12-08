@@ -108,7 +108,7 @@ export const Hero = () => {
           </motion.p>
           <motion.div
             style={{ "--hero-name-offset": tX }}
-            className="hero-name-line relative z-0"
+            className="hero-name-line hero-first-name"
           >
             <MaskLines
               onLoad

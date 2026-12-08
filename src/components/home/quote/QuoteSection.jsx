@@ -1,67 +1,49 @@
 import { motion, useReducedMotion } from "framer-motion";
 import "./QuoteSection.css";
 
-const EASE = [0.16, 1, 0.3, 1];
-
-const VIEWPORT = { amount: 0.15 };
-
 const QUOTE_LINES = [
-  ["opening", "Teri Kismat Da Likha"],
-  ["accent", "Tere Toh Koi Kho Nahin Sakda"],
-  ["middle", "Tu Karam Kara Chal Bande"],
-  ["outline", "Je usdi Mehere Hove"],
-  ["outline-left", "Ta Tenu O Vi Mil Jauga"],
-  ["closing", "Jo Tera Ho Nahin Sakda"],
-];
+  ["opening", "Teri Kismat Da Likha Tere Toh Koi Kho Nahin Sakda"],
+  ["accent", "Tu Karam Kara Chal Bande Je usdi Mehere Hove"],
+  ["closing", "Ta Tenu O Vi Mil Jauga Jo Tera Ho Nahin Sakda"],];
 
 const lineVariants = {
-  hidden: ({ index, reducedMotion }) => ({
-    x: reducedMotion ? "0%" : index % 2 === 0 ? "-110%" : "110%",
-    opacity: reducedMotion ? 1 : 0,
-  }),
-
-  show: ({ index, reducedMotion }) => ({
+  hidden: (index) => ({ x: index % 2 === 0 ? "-110%" : "110%", opacity: 0 }),
+  visible: (index) => ({
     x: "0%",
     opacity: 1,
     transition: {
-      duration: reducedMotion ? 0 : 1.3,
-      ease: EASE,
-      delay: reducedMotion ? 0 : index * 0.15,
+      duration: 1.3,
+      delay: index * 0.15,
+      ease: [0.16, 1, 0.3, 1],
     },
   }),
 };
 
-const QuoteLines = () => {
+export function Quote() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <h2 className="quote-text" data-testid="quote-text">
-      {QUOTE_LINES.map(([name, text], index) => (
-        <motion.span
-          key={text}
-          className={`quote-line-mask quote-line-${name}`}
-          initial={reducedMotion ? false : "hidden"}
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span
-            className="quote-line"
-            variants={lineVariants}
-            custom={{ index, reducedMotion }}
-          >
-            {text}
-          </motion.span>
-        </motion.span>
-      ))}
-    </h2>
+    <section data-testid="quote-section" className="quote-section">
+      <figure className="quote-container">
+        <blockquote className="quote-text" data-testid="quote-text">
+          {QUOTE_LINES.map(([name, text], index) => (
+            <motion.span
+              key={name}
+              className={`quote-line-mask quote-line-${name}`}
+              initial={reducedMotion ? false : "hidden"}
+              whileInView={reducedMotion ? undefined : "visible"}
+              viewport={{ amount: 0.15 }}
+            >
+              <motion.span className="quote-line" custom={index} variants={lineVariants}>
+                {name === "opening" && <span className="quote-mark" aria-hidden="true">“</span>}
+                {text}
+                {name === "closing" && <span className="quote-mark" aria-hidden="true">”</span>}
+              </motion.span>
+            </motion.span>
+          ))}
+        </blockquote>
+        <figcaption className="quote-attribution">By Dr. Apurv Mehra</figcaption>
+      </figure>
+    </section>
   );
-};
-
-export const Quote = () => (
-  <section data-testid="quote-section" className="quote-section">
-    <div className="quote-container">
-      <QuoteLines />
-      <p className="quote-attribution">By Dr. Apurv Mehra</p>
-    </div>
-  </section>
-);
+}

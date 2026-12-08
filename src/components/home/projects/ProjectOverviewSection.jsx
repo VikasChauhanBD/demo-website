@@ -60,19 +60,6 @@ const MaskLines = ({
   );
 };
 
-const FadeUp = ({ children, className = "", delay = 0, y = 36, ...rest }) => (
-  <motion.div
-    className={className}
-    initial={{ opacity: 0, y }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={VIEW}
-    transition={{ duration: 0.9, ease: EASE, delay }}
-    {...rest}
-  >
-    {children}
-  </motion.div>
-);
-
 const LogoMark = ({ size = 32, stroke = "#FFFFFF", className = "" }) => (
   <svg
     width={size}
@@ -194,7 +181,7 @@ const VentureRow = ({ venture, index, onPreview, onClearPreview }) => (
     <div className="ventures-touch-preview">
       <VenturePreview
         venture={venture}
-        ratio={index % 2 ? "aspect-[16/9]" : "aspect-[4/3]"}
+        ratio={index % 2 ? "aspect-[3/2]" : "aspect-[5/4]"}
         loading="lazy"
       />
     </div>
@@ -249,13 +236,11 @@ export const Ventures = () => {
               ]}
             />
           </div>
-          <FadeUp className="ventures-introduction">
-            <p className="ventures-intro-text">
-              Six ventures. Each a different expression of one belief — that
-              care, knowledge and opportunity should travel further than one
-              person can.
-            </p>
-          </FadeUp>
+          <p className="ventures-introduction">
+            Six ventures. Each a different expression of one belief — that
+            care, knowledge and opportunity should travel further than one
+            person can.
+          </p>
         </div>
         <div className="ventures-list">
           {VENTURES.map((item, index) => (
@@ -282,8 +267,7 @@ export const Ventures = () => {
               animate={{ clipPath: "inset(0% 0% 0% 0%)", rotate: 0 }}
               exit={{ clipPath: "inset(50% 50% 50% 50%)", opacity: 0 }}
               transition={{ duration: 0.6, ease: EASE }}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
-              style={{ width: active % 2 ? 360 : 300 }}
+              className={`ventures-hover-frame${active % 2 ? " ventures-hover-frame-wide" : ""}`}
             >
               <VenturePreview
                 venture={venture}

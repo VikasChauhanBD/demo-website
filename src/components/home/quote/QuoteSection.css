@@ -1,58 +1,56 @@
 .quote-section {
-  position: relative;
-  overflow: hidden;
-  background-color: #fff;
-  color: #05080b;
+  --quote-accent: #00578f;
+  background-image: url("https://cdn.dribbble.com/userupload/49871346/file/33c9f9f0252608423b1938ef0bc04df4.jpeg");
+  background-position: center;
+  background-size: cover;
+
+  color: var(--ink);
 }
 
 .quote-container {
+  max-width: 74rem;
   margin-inline: auto;
-  max-width: 1600px;
-  padding-inline: clamp(1rem, 4vw, 2.5rem);
-  padding-block: clamp(3rem, 6vw, 4rem);
-}
-
-.quote-text {
-  margin-top: 0;
-  font-size: clamp(1.75rem, 6.25vw, 5.625rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-}
-
-.quote-line-mask {
-  display: block;
-  font-size: var(--quote-line-size, inherit);
-  overflow: hidden;
-  margin-bottom: -0.06em;
-  padding-bottom: 0.06em;
-}
-
-.quote-line {
-  display: block;
-  overflow-wrap: anywhere;
-}
-
-.quote-line-mask:nth-child(odd) {
-  text-align: left;
-}
-
-.quote-line-mask:nth-child(even) {
+  padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 4vw, 3rem);
   text-align: center;
 }
 
-.quote-line-accent {
-  color: var(--cyan);
+.quote-text {
+  font-size: clamp(1.25rem, 2.55vw, 2.5rem);
+
+  font-weight: 600;
+  line-height: 1.22;
 }
 
-.quote-line-outline,
-.quote-line-outline-left {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
+.quote-line-mask,
+.quote-line {
+  display: block;
+}
+
+.quote-line-mask {
+  overflow: hidden;
+  padding-block: 0.03em 0.12em;
+}
+
+.quote-line {
+  text-wrap: balance;
+}
+
+.quote-line-accent,
+.quote-mark,
+.quote-attribution {
+  color: var(--quote-accent);
+}
+
+.quote-mark {
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: 700;
 }
 
 .quote-attribution {
-  margin-top: 2rem;
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  text-align: end;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }

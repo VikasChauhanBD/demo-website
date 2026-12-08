@@ -4,6 +4,7 @@ import { Ventures } from "../components/home/projects/ProjectOverviewSection";
 import { Quote } from "../components/home/quote/QuoteSection";
 import { Doctor } from "../components/home/profession/ProfessionSection";
 import { Marquee } from "../components/home/marquee/MarqueeSection";
+import { Highlights } from "../components/home/highlights/HighlightsSection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Meet />
       <Doctor />
       <Ventures />
+      <Highlights />
     </div>
   );
 }

@@ -14,6 +14,7 @@ const STATS = [
 
 const EXPERTISE = [
   "Robotic Knee Replacement",
+  "His Treatment Procedures",
   "Robotic Hip Replacement",
   "Joint Replacement Surgery",
   "Other Orthopaedic Care",
@@ -62,7 +63,9 @@ export const Doctor = () => {
               custom={0}
             >
               Precision{" "}
-              <span className="profession-heading-continuation">with care.</span>
+              <span className="profession-heading-continuation">
+                with care.
+              </span>
             </motion.span>
           </span>
         </motion.h2>
@@ -101,7 +104,7 @@ export const Doctor = () => {
             className="profession-cta"
             data-testid="doctor-cta-practice"
           >
-            Explore my medical practice
+            Explore his medical practice
             <span className="profession-cta-arrow" aria-hidden="true">
               →
             </span>

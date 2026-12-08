@@ -1,6 +1,6 @@
 import "./MarqueeSection.css";
 
-const WORDS = ["Mentor", "Author", "Speaker", "Founder", "Doctor"];
+const WORDS = ["Mentor", "Author", "Speaker", "Founder", "Orthopedician"];
 
 export const Marquee = () => (
   <section data-testid="editorial-marquee" className="home-marquee">

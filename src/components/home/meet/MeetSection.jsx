@@ -121,7 +121,7 @@ export const Meet = () => {
             ))}
           </ul>
           <Link to="/about" className="meet-cta" data-testid="meet-cta-know-me">
-            Get to know me
+          Read about Dr. Apurv Mehra
             <span className="meet-cta-arrow" aria-hidden="true">
               →
             </span>
