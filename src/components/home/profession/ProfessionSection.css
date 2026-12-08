@@ -1,0 +1,243 @@
+.profession-section {
+  overflow: hidden;
+  background-color: #fff;
+  color: var(--ink);
+}
+
+.profession-header,
+.profession-layout {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.profession-header {
+  container-type: inline-size;
+  padding-top: clamp(4rem, 10vw, 10rem);
+}
+
+.profession-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgb(5 8 11 / 60%);
+}
+
+.profession-eyebrow-rule {
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.profession-accent,
+.profession-expertise-number,
+.profession-photo-tag {
+  color: var(--cyan);
+}
+
+.profession-heading {
+  margin-top: 2.5rem;
+  font-size: min(10.5cqi, 10rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.profession-heading-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.profession-heading-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.profession-heading-continuation {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.profession-layout {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(4rem, 10vw, 10rem);
+}
+
+.profession-summary {
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: rgb(5 8 11 / 75%);
+}
+
+.profession-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 2.5rem;
+  background-color: rgb(5 8 11 / 15%);
+}
+
+.profession-stat {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  background-color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.profession-stat-value {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.profession-stat-label,
+.profession-stat-note {
+  font-size: 11px;
+  color: rgb(5 8 11 / 60%);
+}
+
+.profession-stat-label {
+  margin-top: 0.5rem;
+}
+
+.profession-stat-note {
+  margin-top: 0.75rem;
+}
+
+.profession-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.profession-cta-arrow {
+  transition: transform 500ms;
+}
+
+.profession-cta:is(:hover, :focus-visible) .profession-cta-arrow {
+  transform: translateX(0.5rem);
+}
+
+.profession-photo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 1rem;
+  min-height: 12rem;
+  aspect-ratio: 8 / 5;
+}
+
+.profession-photo::before {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  content: "";
+}
+
+.profession-photo-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(6rem, 22%);
+  translate: -50% -50%;
+  opacity: 0.12;
+}
+
+.profession-photo-number,
+.profession-photo-tag,
+.profession-photo-caption {
+  z-index: 1;
+}
+
+.profession-photo-number,
+.profession-photo-tag,
+.profession-photo-note {
+  font-size: 11px;
+}
+
+.profession-photo-caption {
+  grid-column: 1 / -1;
+}
+
+.profession-photo-caption img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.profession-photo-description {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.375;
+}
+
+.profession-expertise-list {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(5 8 11 / 15%);
+}
+
+.profession-expertise-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0.5rem;
+  border-bottom: 1px solid rgb(5 8 11 / 15%);
+}
+
+.profession-expertise-item::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  background-color: var(--ink);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  content: "";
+}
+
+.profession-expertise-item:hover::before {
+  transform: scaleX(1);
+}
+
+.profession-expertise-title {
+  font-size: clamp(1.375rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  transition: color 500ms;
+}
+
+.profession-expertise-item:hover .profession-expertise-title {
+  color: #fff;
+}
+
+@media (min-width: 64rem) {
+  .profession-layout {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profession-cta-arrow,
+  .profession-expertise-item::before,
+  .profession-expertise-title {
+    transition: none;
+  }
+}

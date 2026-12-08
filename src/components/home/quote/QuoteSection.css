@@ -1,0 +1,58 @@
+.quote-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  color: #05080b;
+}
+
+.quote-container {
+  margin-inline: auto;
+  max-width: 1600px;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  padding-block: clamp(3rem, 6vw, 4rem);
+}
+
+.quote-text {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 6.25vw, 5.625rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.quote-line-mask {
+  display: block;
+  font-size: var(--quote-line-size, inherit);
+  overflow: hidden;
+  margin-bottom: -0.06em;
+  padding-bottom: 0.06em;
+}
+
+.quote-line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.quote-line-mask:nth-child(odd) {
+  text-align: left;
+}
+
+.quote-line-mask:nth-child(even) {
+  text-align: center;
+}
+
+.quote-line-accent {
+  color: var(--cyan);
+}
+
+.quote-line-outline,
+.quote-line-outline-left {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.quote-attribution {
+  margin-top: 2rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  text-align: end;
+}

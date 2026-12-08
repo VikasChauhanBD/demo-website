@@ -1,3 +1,4 @@
+import "./App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Toaster } from "sonner";
@@ -21,8 +22,14 @@ const EASE = [0.16, 1, 0.3, 1];
 const Wipe = () => {
   const { pathname } = useLocation();
   return (
-    <motion.div key={pathname} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100] origin-top bg-[#0E1A24]"
-      initial={{ scaleY: 1 }} animate={{ scaleY: 0 }} transition={{ duration: 0.9, ease: EASE }}>
+    <motion.div
+      key={pathname}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[100] origin-top bg-[#0E1A24]"
+      initial={{ scaleY: 1 }}
+      animate={{ scaleY: 0 }}
+      transition={{ duration: 0.9, ease: EASE }}
+    >
       <div className="axis-grad absolute bottom-0 h-[3px] w-full" />
     </motion.div>
   );
@@ -41,7 +48,10 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/vidya-jeevan-clinic" element={<Clinic />} />
             <Route path="/odd" element={<Odd />} />
-            <Route path="/vidya-jeevan-experience-centre" element={<ExperienceCentre />} />
+            <Route
+              path="/vidya-jeevan-experience-centre"
+              element={<ExperienceCentre />}
+            />
             <Route path="/econceptual" element={<EConceptual />} />
             <Route path="/corebtr" element={<CoreBTR />} />
             <Route path="/pharmacology-by-dr-grg" element={<Pharmacology />} />
@@ -52,7 +62,18 @@ function App() {
           </Routes>
         </main>
         <Footer />
-        <Toaster position="bottom-left" theme="dark" toastOptions={{ style: { borderRadius: 0, background: "#0E1A24", color: "#fff", border: "1px solid #00B4F0" } }} />
+        <Toaster
+          position="bottom-left"
+          theme="dark"
+          toastOptions={{
+            style: {
+              borderRadius: 0,
+              background: "#0E1A24",
+              color: "#fff",
+              border: "1px solid #00B4F0",
+            },
+          }}
+        />
       </div>
     </BrowserRouter>
   );
