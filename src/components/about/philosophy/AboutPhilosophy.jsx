@@ -1,11 +1,11 @@
-import { Eyebrow, MaskLines, Section } from "../shared/AboutSection";
+import { Eyebrow, RevealHeading, Section } from "../shared/AboutSection";
 import "./AboutPhilosophy.css";
 
 export function AboutPhilosophy() {
   return (
     <Section>
       <Eyebrow>Philosophy — medicine, teaching, life</Eyebrow>
-      <MaskLines
+      <RevealHeading
         className="display about-philosophy-heading"
         lines={[
           "Heal with honesty.",

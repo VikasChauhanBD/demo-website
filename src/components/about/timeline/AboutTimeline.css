@@ -1,36 +1,37 @@
-.about-timeline-heading {
+.about-timeline__heading {
   margin-top: 2rem;
-  font-size: clamp(2.25rem, 13vw, 7rem);
+  font-size: 80px;
+  line-height: 0.9;
 }
 
-.about-timeline-heading-muted {
+.about-timeline__heading-accent {
   color: rgb(255 255 255 / 40%);
 }
 
-.about-timeline-track {
+.about-timeline__track {
   --timeline-axis: 0px;
   position: relative;
   margin-top: clamp(3rem, 7vw, 5rem);
   padding-inline-start: 2rem;
 }
 
-.about-timeline-rule,
-.about-timeline-progress {
+.about-timeline__axis-line,
+.about-timeline__axis-progress {
   position: absolute;
   inset: 0 auto 0 var(--timeline-axis);
 }
 
-.about-timeline-rule {
+.about-timeline__axis-line {
   width: 1px;
   background: rgb(255 255 255 / 15%);
 }
 
-.about-timeline-progress {
+.about-timeline__axis-progress {
   width: 3px;
   transform-origin: top;
 }
 
-.about-timeline-item {
+.about-timeline__milestone {
   position: relative;
   display: grid;
   gap: 1rem;
@@ -38,7 +39,7 @@
   border-bottom: 1px solid rgb(255 255 255 / 10%);
 }
 
-.about-timeline-marker {
+.about-timeline__marker {
   position: absolute;
   inset: 3.5rem auto auto -2.375rem;
   width: 0.75rem;
@@ -46,50 +47,46 @@
   background: var(--cyan);
 }
 
-.about-timeline-year {
-  font-size: clamp(2.75rem, 7vw, 6rem);
+.about-timeline__year {
+  font-size: clamp(44px, 7vw, 96px);
 }
 
-.about-timeline-chapter {
+.about-timeline__chapter-label {
   color: var(--cyan);
 }
 
-.about-timeline-title {
+.about-timeline__milestone-title {
   margin-top: 0.75rem;
-  font-size: clamp(1.875rem, 3vw, 2.25rem);
+  font-size: clamp(30px, 3vw, 36px);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
 
-.about-timeline-description {
+.about-timeline__description {
   margin-top: 1rem;
   color: rgb(255 255 255 / 75%);
 }
 
 @media (min-width: 64rem) {
-  .about-timeline-heading {
-    font-size: min(7vw, 7rem);
-  }
-
-  .about-timeline-track {
+  .about-timeline__track {
     --timeline-axis: 33.33%;
     padding-inline-start: 0;
   }
 
-  .about-timeline-marker {
+  .about-timeline__marker {
     inset-inline-start: calc(var(--timeline-axis) - 5px);
   }
 
-  .about-timeline-item {
+  .about-timeline__milestone {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .about-timeline-year {
+  .about-timeline__year {
     grid-column: span 3;
   }
 
-  .about-timeline-copy {
+  .about-timeline__content {
     grid-column: 6 / span 6;
   }
 }

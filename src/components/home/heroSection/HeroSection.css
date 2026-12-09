@@ -21,7 +21,7 @@
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding-top: 0.75rem;
-  font-size: clamp(0.6875rem, 1.4vw, 0.875rem);
+  font-size: clamp(11px, 1.4vw, 14px);
   line-height: 1.5;
   color: rgb(255 255 255 / 65%);
 }
@@ -31,7 +31,7 @@
 }
 
 .hero-honorific {
-  font-size: clamp(1.875rem, 9vw, 3rem);
+  font-size: clamp(30px, 9vw, 48px);
   color: var(--cyan);
 }
 
@@ -71,7 +71,7 @@ p.hero-name {
   }
 
   .hero-honorific {
-    font-size: clamp(2rem, 3.2vw, 3.5rem);
+    font-size: clamp(32px, 3.2vw, 56px);
   }
 
   h1.hero-name,
@@ -104,12 +104,12 @@ p.hero-name {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-honorific {
-    --home-enter-x: -1.25rem;
-    animation: home-fade-in 1s var(--home-animation-ease) 200ms both;
+    --section-enter-x: -1.25rem;
+    animation: section-fade-in 1s var(--section-reveal-ease) 200ms both;
   }
 
   .hero-name span {
-    animation: home-rise-in 1.1s var(--home-animation-ease) both;
+    animation: section-rise-in 1.1s var(--section-reveal-ease) both;
   }
 
   .hero-surname span {
@@ -117,7 +117,7 @@ p.hero-name {
   }
 
   .hero-portrait {
-    animation: home-image-reveal 1.6s var(--home-animation-ease) 500ms both;
+    animation: section-image-reveal 1.6s var(--section-reveal-ease) 500ms both;
   }
 }
 

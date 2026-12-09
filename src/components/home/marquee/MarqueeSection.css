@@ -96,6 +96,6 @@
 
   .marquee-word {
     padding-inline: 0.5rem;
-    font-size: clamp(1.25rem, 5vw, 3rem);
+    font-size: clamp(20px, 5vw, 48px);
   }
 }

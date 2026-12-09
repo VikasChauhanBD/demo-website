@@ -1,24 +1,18 @@
 .quote-section {
-  --quote-accent: #00578f;
-  background-image: url("https://cdn.dribbble.com/userupload/49871346/file/33c9f9f0252608423b1938ef0bc04df4.jpeg");
-  background-position: center;
-  background-size: cover;
-
+  overflow: hidden;
+  background: var(--paper);
   color: var(--ink);
 }
 
 .quote-container {
-  max-width: 74rem;
+  width: min(100%, 1600px);
   margin-inline: auto;
-  padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 4vw, 3rem);
-  text-align: center;
+  padding: clamp(44px, 4vw, 80px) clamp(20px, 2vw, 36px);
 }
 
 .quote-text {
-  font-size: clamp(1.25rem, 2.55vw, 2.5rem);
-
-  font-weight: 600;
-  line-height: 1.22;
+  font-size: clamp(20px, 5.3vw, 88px);
+  line-height: 1.06;
 }
 
 .quote-line-mask,
@@ -28,29 +22,61 @@
 
 .quote-line-mask {
   overflow: hidden;
-  padding-block: 0.03em 0.12em;
+  padding-block: 0.04em 0.08em;
 }
 
-.quote-line {
-  text-wrap: balance;
-}
-
-.quote-line-accent,
-.quote-mark,
-.quote-attribution {
-  color: var(--quote-accent);
-}
-
-.quote-mark {
-  font-size: 4rem;
-  line-height: 1;
-  font-weight: 700;
+.quote-accent {
+  color: var(--cyan);
 }
 
 .quote-attribution {
-  margin-top: clamp(1rem, 2vw, 1.5rem);
-  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  margin-top: clamp(16px, 3vw, 32px);
+  font-size: clamp(13px, 1.4vw, 20px);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  text-align: right;
   text-transform: uppercase;
+}
+
+@media (max-width: 599px) {
+  .quote-container {
+    padding: 40px clamp(16px, 5vw, 28px);
+  }
+
+  .quote-text {
+    max-width: 420px;
+    margin-inline: auto;
+    font-size: clamp(18px, 5vw, 27px);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .quote-line-mask + .quote-line-mask {
+    margin-top: 4px;
+  }
+
+  .quote-text .text-outline-ink {
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+  }
+
+  .quote-text .quote-accent {
+    color: #00578f;
+  }
+
+  .quote-attribution {
+    max-width: 420px;
+    margin: 20px auto 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .quote-line-mask--second {
+    padding-inline-start: 22%;
+  }
+
+  .quote-line-mask--fourth {
+    padding-inline-start: 36%;
+  }
 }

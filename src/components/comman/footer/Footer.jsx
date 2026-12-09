@@ -27,21 +27,34 @@ export function Footer() {
     <footer className="site-footer" data-testid="site-footer">
       <div className="footer-container">
         <p className="label footer-eyebrow">— The next chapter</p>
-        <h2
-          ref={headingRef}
-          className="display footer-heading"
-          data-visible={headingVisible}
-        >
-          <span className="footer-heading-mask">
-            <span>Healing.</span>
-          </span>
-          <span className="footer-heading-mask">
-            <span>Teaching.</span>
-          </span>
-          <span className="footer-heading-mask">
-            <span className="text-axis">Possibility.</span>
-          </span>
-        </h2>
+        <div className="footer-intro">
+          <h2
+            ref={headingRef}
+            className="display footer-heading"
+            data-visible={headingVisible}
+          >
+            <span className="footer-heading-mask">
+              <span>Healing.</span>
+            </span>
+            <span className="footer-heading-mask">
+              <span>Teaching.</span>
+            </span>
+            <span className="footer-heading-mask">
+              <span className="text-axis">Possibility.</span>
+            </span>
+          </h2>
+
+          <div className="footer-conversation">
+            <p className="footer-conversation-copy">
+              Whether you’re a patient, a student or a collaborator — every
+              conversation starts with listening.
+            </p>
+            <Link className="footer-conversation-link" to="/contact">
+              <span>Start a conversation</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
 
         <div className="footer-columns">
           <FooterColumn title="Index">

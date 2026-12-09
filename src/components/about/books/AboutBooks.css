@@ -1,0 +1,25 @@
+.about-books__artwork {
+  display: grid;
+  grid-area: image;
+  place-items: center;
+  min-height: 300px;
+  padding: clamp(32px, 5vw, 72px);
+  background: #e7f0f7;
+}
+
+.about-books__artwork img {
+  display: block;
+  width: min(100%, 270px);
+  height: auto;
+  box-shadow: 0 16px 32px rgb(9 30 51 / 18%);
+}
+
+.about-books__title-art {
+  max-width: 320px;
+  color: #00578f;
+  font-size: clamp(32px, 4vw, 55px);
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}

@@ -52,7 +52,7 @@
 
 .meet-heading {
   margin-top: clamp(1.25rem, 3vw, 2rem);
-  font-size: clamp(2.25rem, 5.6vw, 5.5rem);
+  font-size: clamp(36px, 5.6vw, 88px);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -75,7 +75,7 @@
 
 .meet-biography {
   margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: clamp(16px, 1.5vw, 18px);
   line-height: 1.625;
   color: rgb(255 255 255 / 0.8);
 }
@@ -100,7 +100,7 @@
 }
 
 .meet-facet-title {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(20px, 2vw, 24px);
   font-weight: 500;
   line-height: 1.33;
   letter-spacing: -0.025em;
@@ -157,11 +157,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .meet-portrait[data-reveal="visible"] .meet-main-portrait {
-    animation: home-image-reveal 1.3s var(--home-animation-ease) both;
+    animation: section-image-reveal 1.3s var(--section-reveal-ease) both;
   }
 
   .meet-heading[data-reveal="visible"] .meet-heading-line {
-    animation: home-rise-in 1.1s var(--home-animation-ease) both;
+    animation: section-rise-in 1.1s var(--section-reveal-ease) both;
   }
 
   .meet-heading[data-reveal="visible"] .meet-heading-mask:nth-child(2) .meet-heading-line {
@@ -174,8 +174,8 @@
 
   .meet-biography[data-reveal="visible"],
   .meet-facet[data-reveal="visible"] {
-    --home-enter-y: 2.25rem;
-    animation: home-fade-in 900ms var(--home-animation-ease) both;
+    --section-enter-y: 2.25rem;
+    animation: section-fade-in 900ms var(--section-reveal-ease) both;
   }
 
   .meet-facet[data-reveal="visible"]:nth-child(2) {

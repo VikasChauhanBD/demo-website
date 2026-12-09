@@ -1,20 +1,65 @@
-.about-gallery-grid {
-  --about-photo-ratio: 3 / 4;
-  display: grid;
-  align-items: start;
-  gap: 1.5rem;
+.about-gallery__window {
+  --gallery-gap: clamp(16px, 2vw, 32px);
+  container-type: inline-size;
+  overflow: hidden;
 }
 
-@media (min-width: 48rem) {
-  .about-gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.about-gallery__track,
+.about-gallery__group {
+  display: flex;
+  width: max-content;
+}
+
+.about-gallery__track {
+  animation: about-gallery-scroll 36s linear infinite;
+}
+
+.about-gallery__window:is(:hover, :focus-within) .about-gallery__track {
+  animation-play-state: paused;
+}
+
+.about-gallery__group {
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--gallery-gap);
+  padding-inline-end: var(--gallery-gap);
+}
+
+.about-gallery__tile {
+  width: clamp(168px, calc((100cqi - 3 * var(--gallery-gap)) / 4), 420px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #eaf3f8;
+}
+
+.about-gallery__tile:nth-child(even) {
+  margin-top: clamp(28px, 5vw, 88px);
+}
+
+.about-gallery__tile :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@keyframes about-gallery-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-gallery__window {
+    overflow-x: auto;
   }
 
-  .about-gallery-grid > :nth-child(2) {
-    margin-top: 6rem;
+  .about-gallery__track {
+    animation: none;
   }
 
-  .about-gallery-grid > :nth-child(3) {
-    margin-top: 2.5rem;
+  .about-gallery__group[aria-hidden="true"] {
+    display: none;
   }
 }

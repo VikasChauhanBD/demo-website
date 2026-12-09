@@ -1134,23 +1134,23 @@ video {
   font-size: 12px !important;
 }
 .text-2xl {
-  font-size: 1.5rem;
+  font-size: 24px;
   line-height: 2rem;
 }
 .text-3xl {
-  font-size: 1.875rem;
+  font-size: 30px;
   line-height: 2.25rem;
 }
 .text-5xl {
-  font-size: 3rem;
+  font-size: 48px;
   line-height: 1;
 }
 .text-6xl {
-  font-size: 3.75rem;
+  font-size: 60px;
   line-height: 1;
 }
 .text-7xl {
-  font-size: 4.5rem;
+  font-size: 72px;
   line-height: 1;
 }
 .text-\[11vw\] {
@@ -1184,19 +1184,19 @@ video {
   font-size: 9vw;
 }
 .text-base {
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.5rem;
 }
 .text-lg {
-  font-size: 1.125rem;
+  font-size: 18px;
   line-height: 1.75rem;
 }
 .text-sm {
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.25rem;
 }
 .text-xl {
-  font-size: 1.25rem;
+  font-size: 20px;
   line-height: 1.75rem;
 }
 .font-medium {
@@ -1336,8 +1336,8 @@ video {
   --primary: 195 100% 47%;
   --primary-foreground: 210 38% 3%;
   --radius: 0rem;
-  --font-size-base: 1rem;
-  --home-animation-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-size-base: 16px;
+  --section-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 * {
   border-color: hsl(var(--border));
@@ -1612,17 +1612,17 @@ body {
   }
 
   .sm\:text-2xl {
-    font-size: 1.5rem;
+    font-size: 24px;
     line-height: 2rem;
   }
 
   .sm\:text-4xl {
-    font-size: 2.25rem;
+    font-size: 36px;
     line-height: 2.5rem;
   }
 
   .sm\:text-6xl {
-    font-size: 3.75rem;
+    font-size: 60px;
     line-height: 1;
   }
 
@@ -1631,7 +1631,7 @@ body {
   }
 
   .sm\:text-lg {
-    font-size: 1.125rem;
+    font-size: 18px;
     line-height: 1.75rem;
   }
 }
@@ -1822,17 +1822,17 @@ body {
   }
 
   .lg\:text-6xl {
-    font-size: 3.75rem;
+    font-size: 60px;
     line-height: 1;
   }
 
   .lg\:text-7xl {
-    font-size: 4.5rem;
+    font-size: 72px;
     line-height: 1;
   }
 
   .lg\:text-8xl {
-    font-size: 6rem;
+    font-size: 96px;
     line-height: 1;
   }
 
@@ -1873,7 +1873,7 @@ body {
   }
 
   .lg\:text-xl {
-    font-size: 1.25rem;
+    font-size: 20px;
     line-height: 1.75rem;
   }
 
@@ -1882,20 +1882,20 @@ body {
   }
 }
 
-@keyframes home-rise-in {
+@keyframes section-rise-in {
   from {
     translate: 0 108%;
   }
 }
 
-@keyframes home-fade-in {
+@keyframes section-fade-in {
   from {
     opacity: 0;
-    translate: var(--home-enter-x, 0) var(--home-enter-y, 0);
+    translate: var(--section-enter-x, 0) var(--section-enter-y, 0);
   }
 }
 
-@keyframes home-image-reveal {
+@keyframes section-image-reveal {
   from {
     clip-path: inset(100% 0 0);
   }

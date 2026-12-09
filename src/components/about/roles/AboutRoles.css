@@ -1,0 +1,133 @@
+.about-roles {
+  background: #eaf3f8;
+}
+
+.about-roles__header {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(32px, 5vw, 60px);
+}
+
+.about-roles .about-eyebrow {
+  color: #00578f;
+}
+
+.about-roles__heading {
+  margin-top: 16px;
+  line-height: 1;
+}
+
+.about-roles__intro {
+  max-width: 560px;
+  color: #344f63;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about-roles__grid {
+  display: grid;
+  gap: 20px;
+}
+
+.about-roles__card {
+  position: relative;
+  isolation: isolate;
+  min-height: 320px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  padding: clamp(24px, 3vw, 38px);
+  border-top: 2px solid #c6dce9;
+  background: #fff;
+}
+
+.about-roles__number {
+  display: block;
+  margin-bottom: 22px;
+  color: #527992;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-roles__title {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.about-roles__description {
+  color: #344f63;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (min-width: 560px) {
+  .about-roles__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-roles__header {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+  }
+
+  .about-roles__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.about-roles__card-image,
+.about-roles__card::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.about-roles__card-image {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.about-roles__card::before {
+  z-index: -1;
+  background: linear-gradient(155deg, rgb(9 30 51 / 90%), rgb(9 30 51 / 80%));
+  content: "";
+}
+
+.about-roles__card:is(:hover, :focus-visible) {
+  transform: translateY(-8px);
+  border-color: #e6d2b3;
+  color: #fff;
+  box-shadow: 0 18px 32px rgb(9 30 51 / 20%);
+}
+
+.about-roles__card:is(:hover, :focus-visible) .about-roles__card-image,
+.about-roles__card:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.about-roles__card:is(:hover, :focus-visible) .about-roles__number {
+  color: #e6d2b3;
+}
+
+.about-roles__card:is(:hover, :focus-visible) .about-roles__description {
+  color: #e7f0f7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-roles__card,
+  .about-roles__card-image,
+  .about-roles__card::before {
+    transition: none;
+  }
+
+  .about-roles__card:is(:hover, :focus-visible) {
+    transform: none;
+  }
+}

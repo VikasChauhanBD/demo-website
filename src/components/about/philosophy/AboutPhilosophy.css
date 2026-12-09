@@ -1,6 +1,6 @@
 .about-philosophy-heading {
   margin-top: clamp(2rem, 5vw, 3rem);
-  font-size: clamp(2rem, 9vw, 7rem);
+  font-size: clamp(32px, 9vw, 112px);
 }
 
 .about-philosophy-accent {
@@ -14,6 +14,6 @@
 
 @media (min-width: 64rem) {
   .about-philosophy-heading {
-    font-size: min(7vw, 7rem);
+    font-size: min(7vw, 112px);
   }
 }

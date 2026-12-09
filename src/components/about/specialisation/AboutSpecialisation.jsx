@@ -7,17 +7,16 @@ export function AboutSpecialisation() {
     <Chapter
       className="about-specialisation"
       label="Specialisation"
+      title={["Robotic joint", "replacement"]}
+      imageSrc="https://cdn.dribbble.com/userupload/49854240/file/5295dfdec20e37615fc9c29ad25d5d7d.webp"
       flip
-      fig="A3"
-      figLabel="Theatre — robotic-assisted knee replacement"
-      title={["Robotic knee", "& hip replacement."]}
       cta={
         <Link
           to="/vidya-jeevan-clinic"
           className="about-specialisation-link"
           data-testid="about-cta-clinic"
         >
-          Explore my medical practice
+          Explore viday jeevan clinic
           <span aria-hidden="true">→</span>
         </Link>
       }
