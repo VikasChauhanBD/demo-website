@@ -83,7 +83,7 @@ export function Footer() {
               </li>
             ))}
           </FooterColumn>
-          <FooterColumn title="Elsewhere">
+          <FooterColumn title="Social Links">
             {SOCIALS.map(({ href, label }) => (
               <li key={label}>
                 <a
@@ -91,16 +91,26 @@ export function Footer() {
                   className="link-sweep"
                   data-testid={`footer-social-${label.split(" ")[0].toLowerCase()}`}
                 >
-                  {label}{" "}
-                  <span className="footer-social-status">[link pending]</span>
+                  {label}
                 </a>
               </li>
             ))}
           </FooterColumn>
           <FooterColumn title="Contact">
-            <li data-testid="footer-email">[email@drapurv.com]</li>
-            <li data-testid="footer-phone">[+91 00000 00000]</li>
-            <li data-testid="footer-address">[Clinic address, City]</li>
+            <li data-testid="footer-email">
+              <a className="link-sweep" href="mailto:drapurv@gmail.com">
+                drapurv@gmail.com
+              </a>
+            </li>
+            <li data-testid="footer-phone">
+              <a className="link-sweep" href="tel:+918800222014">
+                +91-88002 22014
+              </a>
+            </li>
+            <li data-testid="footer-address">
+              28 Vigyan Vihar, Surajmal Vihar, Adjacent to Yamuna Sports Complex
+              Gate No.2, Delhi – 110092
+            </li>
           </FooterColumn>
         </div>
       </div>
@@ -116,7 +126,14 @@ export function Footer() {
 
       <div className="footer-bottom">
         <span className="label footer-copyright">
-          <img className="footer-logo" src={logo} alt="" width={253} height={278} loading="lazy" />
+          <img
+            className="footer-logo"
+            src={logo}
+            alt=""
+            width={253}
+            height={278}
+            loading="lazy"
+          />
           © {new Date().getFullYear()} Dr. Apurv Mehra
         </span>
         <span className="label footer-credit">

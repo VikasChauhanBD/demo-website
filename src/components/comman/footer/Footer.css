@@ -73,10 +73,6 @@
   color: var(--paper);
 }
 
-.footer-social-status {
-  color: var(--footer-muted);
-}
-
 .footer-name-mask {
   overflow: hidden;
   margin-top: clamp(2.5rem, 7vw, 5rem);

@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
-import { VENTURES } from "../../../data/projects";
 import { RevealHeading } from "../shared/AboutSection";
 import "./AboutVentures.css";
+
+const MENTORS = ["Mentor 1", "Mentor 2", "Mentor 3"];
 
 export function AboutVentures() {
   return (
@@ -23,18 +23,11 @@ export function AboutVentures() {
           ]}
         />
       </div>
-      {VENTURES.map(({ slug, name, tag, line, image, to }) => (
-        <article className="about-ventures__row" key={slug}>
-          <div className="about-ventures__image">
-            <img src={image} alt="" loading="lazy" decoding="async" />
-          </div>
+      {MENTORS.map((name) => (
+        <article className="about-ventures__row" key={name}>
+          <div className="about-ventures__image hatch" aria-hidden="true" />
           <div className="about-ventures__content">
-            <p className="label about-ventures__category">{tag}</p>
             <h3 className="display about-ventures__title">{name}</h3>
-            <p className="about-ventures__description">{line}</p>
-            <Link className="about-ventures__link" to={to}>
-              Explore {name}
-            </Link>
           </div>
         </article>
       ))}

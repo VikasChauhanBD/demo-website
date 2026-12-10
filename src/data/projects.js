@@ -1,5 +1,3 @@
-import { image } from "framer-motion/client";
-
 export const LINKS = {
   corebtr: "https://corebtr.com",
   econceptual: "https://econceptual.com",
@@ -91,8 +89,14 @@ export const NAV = [
 ];
 
 export const SOCIALS = [
-  { label: "Instagram", href: "#" },
-  { label: "YouTube", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "X / Twitter", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/apurv.mehra/?hl=en" },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/channel/UCGwlKO8kzkcc6Bt1u-wsppQ",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/dr-apurv-mehra-22998917a/",
+  },
+  { label: "Facebook", href: "https://www.facebook.com/drapurvmehra/" },
 ];

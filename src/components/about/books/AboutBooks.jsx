@@ -10,6 +10,8 @@ const BOOKS = [
       "An orthopedics revision guide for postgraduate medical entrance exams.",
     cover:
       "https://www.aibh.in/backend/images/products/cover-9789354657351.jpg",
+    link: "https://asset.ejaypee.com/sample-chapters/9789354657351.pdf",
+    linkLabel: "Preview book (PDF)",
   },
   {
     isbn: "9789352705849",
@@ -18,14 +20,18 @@ const BOOKS = [
       "An orthopedics study guide for foreign medical graduates, with diagrams, flowcharts, and review questions.",
     cover:
       "https://cdn.dribbble.com/userupload/49893726/file/affe65df5ad05a656be06d1819a7b583.jpg",
+    link: "https://asset.ejaypee.com/sample-chapters/9789352705849.pdf",
+    linkLabel: "Preview book (PDF)",
   },
   {
-    isbn: "9789352705849",
+    isbn: "9789389776812",
     title: "Review Of Pediatrics & Neonatology",
     description:
       "Most latest MCQs included: Over 3000 MCQs comprising updated NBE-pattern questions up to January 2020, AIIMS up to November 2019, PGI & JIPMER up to December 2019 have been included and have been arranged chronologically to make the students familiar with the current trend.",
     cover:
       "https://cdn.dribbble.com/userupload/49893728/file/69124fba4b17017f0b9ac09622e6346c.jpg",
+    link: "https://books.google.com/books/about/Review_of_Pediatrics_Neonatology.html?id=kOmzzQEACAAJ",
+    linkLabel: "View book details",
   },
 ];
 
@@ -42,7 +48,7 @@ export function AboutBooks() {
           lines={["Books by Dr. Apurv Mehra"]}
         />
       </div>
-      {BOOKS.map(({ isbn, title, description, cover }) => (
+      {BOOKS.map(({ isbn, title, description, cover, link, linkLabel }) => (
         <article className="about-ventures__row" key={isbn}>
           <div className="about-books__artwork" aria-hidden="true">
             {cover ? (
@@ -59,10 +65,10 @@ export function AboutBooks() {
             <p className="about-ventures__description">{description}</p>
             <a
               className="about-ventures__link"
-              href={`https://asset.ejaypee.com/sample-chapters/${isbn}.pdf`}
-              aria-label={`Preview ${title} (PDF)`}
+              href={link}
+              aria-label={`${linkLabel}: ${title}`}
             >
-              Preview book (PDF)
+              {linkLabel}
             </a>
           </div>
         </article>
