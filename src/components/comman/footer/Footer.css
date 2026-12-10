@@ -86,7 +86,7 @@
 
 .footer-name {
   color: var(--slate);
-  font-size: min(15vw, 256px);
+  font-size: min(13vw, 256px);
   line-height: 1;
   text-align: center;
   white-space: nowrap;

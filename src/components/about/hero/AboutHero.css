@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(34rem, 85svh, 58rem);
+  min-height: clamp(60rem, 85svh, 58rem);
   overflow: hidden;
   background-color: var(--ink);
   color: var(--paper);
@@ -19,7 +19,7 @@
 .about-hero-image {
   z-index: -2;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center bottom;
 }
 
 .about-hero::before {

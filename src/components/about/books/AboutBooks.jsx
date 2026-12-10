@@ -17,15 +17,15 @@ const BOOKS = [
     description:
       "An orthopedics study guide for foreign medical graduates, with diagrams, flowcharts, and review questions.",
     cover:
-      "https://www.aibh.in/backend/images/products/cover-9789354657351.jpg",
+      "https://cdn.dribbble.com/userupload/49893726/file/affe65df5ad05a656be06d1819a7b583.jpg",
   },
   {
     isbn: "9789352705849",
-    title: "MOM – Mehra’s Orthopedics for MCI",
+    title: "Review Of Pediatrics & Neonatology",
     description:
-      "An orthopedics study guide for foreign medical graduates, with diagrams, flowcharts, and review questions.",
+      "Most latest MCQs included: Over 3000 MCQs comprising updated NBE-pattern questions up to January 2020, AIIMS up to November 2019, PGI & JIPMER up to December 2019 have been included and have been arranged chronologically to make the students familiar with the current trend.",
     cover:
-      "https://www.aibh.in/backend/images/products/cover-9789354657351.jpg",
+      "https://cdn.dribbble.com/userupload/49893728/file/69124fba4b17017f0b9ac09622e6346c.jpg",
   },
 ];
 

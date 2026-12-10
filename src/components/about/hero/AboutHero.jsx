@@ -7,7 +7,7 @@ export function AboutHero() {
     <section data-testid="page-hero" className="about-hero">
       <img
         className="about-hero-image"
-        src="https://cdn.dribbble.com/userupload/49854248/file/26b0c2f95e6ee1bb23f2d0eea3faa2de.jpg"
+        src="https://cdn.dribbble.com/userupload/49893933/file/a081c6ed2c422be6727804493a764aa2.png"
         alt=""
         fetchPriority="high"
       />
