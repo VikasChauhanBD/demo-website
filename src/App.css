@@ -712,7 +712,7 @@ video {
   min-height: 42vh;
 }
 .w-10 {
-  width: 2.5rem;
+  width: 1rem;
 }
 .w-11 {
   width: 2.75rem;
@@ -1517,7 +1517,6 @@ body {
   }
 }
 @media (min-width: 1024px) {
-
   .lg\:col-span-12 {
     grid-column: span 12 / span 12;
   }

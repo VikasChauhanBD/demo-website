@@ -1,4 +1,5 @@
 import "./App.css";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Toaster } from "sonner";
@@ -6,16 +7,24 @@ import { Navbar } from "./components/comman/navbar/Navbar";
 import { Footer } from "./components/comman/footer/Footer";
 import { SmoothScroll } from "./hooks/ScrollToTop";
 import Home from "./pages/HomePage";
-import About from "./pages/AboutPage";
-import Clinic from "./pages/ClinicPage";
-import Odd from "./pages/InitiativesPage";
-import ExperienceCentre from "./pages/ExperienceCentrePage";
-import EConceptual from "./pages/EConceptualPage";
-import CoreBTR from "./pages/CoreBTRPage";
-import Pharmacology from "./pages/PharmacologyPage";
-import Students from "./pages/StudentsPage";
-import Gallery from "./pages/GalleryPage";
-import Contact from "./pages/ContactPage";
+
+function lazyMyWorkPage(name) {
+  return lazy(async () => {
+    const pages = await import("./pages/MyWorkPage");
+    return { default: pages[name] };
+  });
+}
+
+const About = lazy(() => import("./pages/AboutPage"));
+const Students = lazy(() => import("./pages/StudentsPage"));
+const Gallery = lazy(() => import("./pages/GalleryPage"));
+const Contact = lazy(() => import("./pages/ContactPage"));
+const Clinic = lazyMyWorkPage("Clinic");
+const Odd = lazyMyWorkPage("Odd");
+const ExperienceCentre = lazyMyWorkPage("ExperienceCentre");
+const EConceptual = lazyMyWorkPage("EConceptual");
+const CoreBTR = lazyMyWorkPage("CoreBTR");
+const Pharmacology = lazyMyWorkPage("Pharmacology");
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -43,23 +52,25 @@ function App() {
         <Wipe />
         <Navbar />
         <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/vidya-jeevan-clinic" element={<Clinic />} />
-            <Route path="/odd" element={<Odd />} />
-            <Route
-              path="/vidya-jeevan-experience-centre"
-              element={<ExperienceCentre />}
-            />
-            <Route path="/econceptual" element={<EConceptual />} />
-            <Route path="/corebtr" element={<CoreBTR />} />
-            <Route path="/pharmacology-by-dr-grg" element={<Pharmacology />} />
-            <Route path="/students" element={<Students />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
+          <Suspense fallback={<p role="status" className="p-5">Loading page…</p>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/vidya-jeevan-clinic" element={<Clinic />} />
+              <Route path="/odd" element={<Odd />} />
+              <Route
+                path="/vidya-jeevan-experience-centre"
+                element={<ExperienceCentre />}
+              />
+              <Route path="/econceptual" element={<EConceptual />} />
+              <Route path="/corebtr" element={<CoreBTR />} />
+              <Route path="/pharmacology-by-dr-grg" element={<Pharmacology />} />
+              <Route path="/students" element={<Students />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
         <Toaster

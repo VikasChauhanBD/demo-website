@@ -197,7 +197,7 @@
 .footer-conversation-copy {
   max-width: 680px;
   color: rgb(255 255 255 / 74%);
-  font-size: clamp(18px, 3vw, 32px);
+  font-size: clamp(18px, 3vw, 24px);
   line-height: 1.6;
 }
 
@@ -210,7 +210,7 @@
   padding-bottom: clamp(16px, 3vw, 28px);
   border-bottom: 3px solid var(--cyan);
   color: var(--paper);
-  font-size: clamp(24px, 4vw, 42px);
+  font-size: clamp(24px, 4vw, 34px);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -224,7 +224,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
-    gap: clamp(40px, 5vw, 80px);
+    gap: clamp(20rem, 5vw, 30rem);
     margin-top: 24px;
   }
 

@@ -1,0 +1,8 @@
+.odd-impact-accent {
+  color: #00b4f0;
+}
+
+.odd-impact-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 85%);
+}

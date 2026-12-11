@@ -1,0 +1,20 @@
+.clinic-hero-accent {
+  color: #00b4f0;
+}
+
+.clinic-hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #0e1a24;
+  object-fit: cover;
+  object-position: center;
+  outline: 1px solid rgb(255 255 255 / 15%);
+  outline-offset: -1px;
+}
+
+@media (min-width: 1024px) {
+  .clinic-hero-image {
+    aspect-ratio: 4 / 5;
+  }
+}
