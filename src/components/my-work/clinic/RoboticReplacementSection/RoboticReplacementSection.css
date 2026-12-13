@@ -1,1 +1,29 @@
-/* This section uses the shared Chapter styles. */
+.clinic-robotic-replacement > div {
+  padding-block: clamp(3rem, 9vw, 9rem);
+  overflow-wrap: anywhere;
+}
+
+.clinic-robotic-replacement > div > .grid {
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.clinic-robotic-replacement h2.display {
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.clinic-robotic-replacement h2 + div {
+  max-width: 60ch;
+  line-height: 1.65;
+}
+.clinic-robotic-replacement-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #0e1a24;
+  object-fit: cover;
+  object-position: center;
+  outline: 1px solid rgb(255 255 255 / 15%);
+  outline-offset: -1px;
+}

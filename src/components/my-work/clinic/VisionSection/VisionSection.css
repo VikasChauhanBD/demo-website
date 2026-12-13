@@ -1,3 +1,20 @@
+.clinic-vision > div {
+  padding-block: clamp(3rem, 9vw, 9rem);
+  overflow-wrap: anywhere;
+}
+
+.clinic-vision h2.display {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(2.25rem, 9vw, 7rem);
+  line-height: 1.05;
+}
+
+.clinic-vision h2 + .label {
+  max-width: 48ch;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.5;
+}
+
 .clinic-vision-accent {
   color: #00b4f0;
 }

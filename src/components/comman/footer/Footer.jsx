@@ -26,7 +26,7 @@ export function Footer() {
   return (
     <footer className="site-footer" data-testid="site-footer">
       <div className="footer-container">
-        <p className="label footer-eyebrow">— The next chapter</p>
+        <p className="label footer-eyebrow">The next chapter</p>
         <div className="footer-intro">
           <h2
             ref={headingRef}

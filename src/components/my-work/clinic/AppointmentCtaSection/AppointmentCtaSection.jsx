@@ -1,19 +1,25 @@
 import { Arrow, MaskLines } from "../../shared/WorkSections";
 import "./AppointmentCtaSection.css";
 
+const appointmentCopy = {
+  headingLines: ["Book a", "consultation."],
+  linkLabel: "Request an appointment",
+  linkTo: "/contact",
+};
+
 export function AppointmentCtaSection() {
   return (
     <section
       className="clinic-appointment-cta"
       data-testid="clinic-appointment-cta"
     >
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-10 px-5 py-24 sm:px-10 lg:flex-row lg:items-end lg:justify-between">
+      <div className="clinic-appointment-cta-layout">
         <MaskLines
-          className="display text-[13vw] lg:text-[7vw]"
-          lines={["Book a", "consultation."]}
+          className="display clinic-appointment-cta-title"
+          lines={appointmentCopy.headingLines}
         />
-        <Arrow to="/contact" tone="light" testid="clinic-cta-book">
-          Request an appointment
+        <Arrow to={appointmentCopy.linkTo} tone="light" testid="clinic-cta-book">
+          {appointmentCopy.linkLabel}
         </Arrow>
       </div>
     </section>

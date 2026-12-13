@@ -1,3 +1,50 @@
+.clinic-treatments > div {
+  padding-block: clamp(3rem, 9vw, 9rem);
+  overflow-wrap: anywhere;
+}
+
 .clinic-treatments-layout {
-  gap: 3rem;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.clinic-treatments .clinic-treatments-heading {
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.clinic-treatments li {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding-block: clamp(1rem, 3vw, 1.75rem);
+}
+
+.clinic-treatments li > span:first-child {
+  grid-column: 1;
+  white-space: nowrap;
+}
+
+.clinic-treatments li > span:nth-child(2) {
+  grid-column: 2;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.clinic-treatments li > span:last-child {
+  grid-column: 2;
+}
+
+@media (min-width: 1024px) {
+  .clinic-treatments-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .clinic-treatments li {
+    grid-template-columns: max-content minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .clinic-treatments li > span:last-child {
+    grid-column: 3;
+  }
 }

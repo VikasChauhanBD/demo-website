@@ -279,7 +279,7 @@ const Statement = ({ n, label, lines, note, tone = "light", testid }) => (
 );
 
 const Voices = ({
-  n = "05",
+  n = "",
   label = "Testimonials",
   source = "student",
   tone = "dark",
@@ -383,13 +383,12 @@ export default function Students() {
       <Voices
         source="student"
         label="In their words"
-        n="01"
         tone="light"
         count={4}
         testid="students-voices"
       />
       <Section tone="dark" testid="students-archive">
-        <Eyebrow n="02">The archive / Memories & mentorship</Eyebrow>
+        <Eyebrow>The archive / Memories & mentorship</Eyebrow>
         <MaskLines
           className="display mt-8 text-[13vw] lg:text-[7vw]"
           lines={[
@@ -412,7 +411,6 @@ export default function Students() {
         </div>
       </Section>
       <Statement
-        n="03"
         tone="slate"
         label="The impact"
         note="[Impact figures pending — none are assumed]"

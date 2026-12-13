@@ -22,7 +22,7 @@ const Educator = ({ name, fig, offset }) => (
 export function EducatorsSection() {
   return (
     <Section tone="dark" testid="corebtr-educators">
-      <Eyebrow n="02">The educators</Eyebrow>
+      <Eyebrow>The educators</Eyebrow>
       <MaskLines
         className="display mt-8 text-[12vw] lg:text-[6vw]"
         lines={[

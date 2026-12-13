@@ -1,3 +1,23 @@
+.clinic-hero {
+  overflow-wrap: anywhere;
+}
+
+.clinic-hero .page-hero-layout {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.clinic-hero h1.display {
+  min-width: 0;
+  font-size: clamp(3rem, 12vw, 9rem);
+  line-height: 1.05;
+}
+
+.clinic-hero .page-hero-media {
+  min-width: 0;
+}
+
 .clinic-hero-accent {
   color: #00b4f0;
 }
@@ -14,6 +34,24 @@
 }
 
 @media (min-width: 1024px) {
+  .clinic-hero .page-hero-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+  }
+
+  .clinic-hero h1.display,
+  .clinic-hero .page-hero-media {
+    grid-column: auto;
+  }
+
+  .clinic-hero h1.display {
+    font-size: clamp(5rem, 9.5vw, 9rem);
+  }
+
+  .clinic-hero .page-hero-media {
+    margin: 0;
+  }
+
   .clinic-hero-image {
     aspect-ratio: 4 / 5;
   }

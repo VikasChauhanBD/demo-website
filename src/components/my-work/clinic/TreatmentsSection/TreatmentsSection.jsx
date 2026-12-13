@@ -6,34 +6,54 @@ import {
 } from "../../shared/WorkSections";
 import "./TreatmentsSection.css";
 
+const treatmentsCopy = {
+  label: "Treatments & specialisations",
+  headingLines: ["Other", "orthopaedic", "care."],
+  items: [
+    {
+      id: "robotic-knee",
+      title: "Robotic knee replacement",
+      text: "Total and partial knee replacement with robotic assistance.",
+    },
+    {
+      id: "robotic-hip",
+      title: "Robotic hip replacement",
+      text: "Hip replacement planned and performed with robotic precision.",
+    },
+    {
+      id: "treatment-1",
+      title: "[Treatment]",
+      text: "[Description to be supplied]",
+    },
+    {
+      id: "treatment-2",
+      title: "[Treatment]",
+      text: "[Description to be supplied]",
+    },
+    {
+      id: "treatment-3",
+      title: "[Treatment]",
+      text: "[Description to be supplied]",
+    },
+  ],
+};
+
 export function TreatmentsSection() {
   return (
-    <Section tone="slate" testid="clinic-treatments">
-      <div className="clinic-treatments-layout grid lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Eyebrow n="03">Treatments & specialisations</Eyebrow>
+    <Section
+      tone="slate"
+      className="clinic-treatments"
+      testid="clinic-treatments"
+    >
+      <div className="clinic-treatments-layout">
+        <div>
+          <Eyebrow>{treatmentsCopy.label}</Eyebrow>
           <MaskLines
-            className="display mt-8 text-5xl lg:text-6xl"
-            lines={["Other", "orthopaedic", "care."]}
+            className="display clinic-treatments-heading"
+            lines={treatmentsCopy.headingLines}
           />
         </div>
-        <div className="lg:col-span-8">
-          <IndexList
-            items={[
-              {
-                title: "Robotic knee replacement",
-                text: "Total and partial knee replacement with robotic assistance.",
-              },
-              {
-                title: "Robotic hip replacement",
-                text: "Hip replacement planned and performed with robotic precision.",
-              },
-              { title: "[Treatment]", text: "[Description to be supplied]" },
-              { title: "[Treatment]", text: "[Description to be supplied]" },
-              { title: "[Treatment]", text: "[Description to be supplied]" },
-            ]}
-          />
-        </div>
+        <IndexList items={treatmentsCopy.items} />
       </div>
     </Section>
   );

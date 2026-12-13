@@ -231,6 +231,7 @@ export const PageHero = ({
   fig,
   figLabel,
   media,
+  className = "",
   index = "01",
   testid = "page-hero",
 }) => {
@@ -244,7 +245,7 @@ export const PageHero = ({
     <section
       ref={ref}
       data-testid={testid}
-      className="relative overflow-hidden bg-[#05080B] pt-28 text-white lg:min-h-screen lg:pt-36"
+      className={`relative overflow-hidden bg-[#05080B] pt-28 text-white lg:min-h-screen lg:pt-36 ${className}`}
     >
       <div className="grid-ticks absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-[1600px] px-5 pb-16 sm:px-10">
@@ -263,7 +264,7 @@ export const PageHero = ({
             {index} — drapurv.com
           </p>
         </div>
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+        <div className="page-hero-layout mt-14 grid gap-10 lg:grid-cols-12">
           <MaskLines
             onLoad
             as="h1"
@@ -273,7 +274,7 @@ export const PageHero = ({
           />
           <motion.div
             style={{ y }}
-            className="lg:col-span-4 lg:-ml-24 lg:mt-24"
+            className="page-hero-media lg:col-span-4 lg:-ml-24 lg:mt-24"
           >
             <motion.div
               initial={{ clipPath: "inset(0 0 100% 0)" }}
@@ -305,23 +306,27 @@ export const Chapter = ({
   tone = "light",
   fig,
   figLabel,
+  image,
   flip = false,
   ratio = "aspect-[4/5]",
   cta,
+  className,
   testid,
 }) => (
-  <Section tone={tone} testid={testid}>
+  <Section tone={tone} className={className} testid={testid}>
     <div
       className={`grid items-start gap-12 lg:grid-cols-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}
     >
       <div className={`lg:col-span-5 ${flip ? "lg:col-start-8" : ""}`}>
         <MaskImage>
-          <Placeholder
-            fig={fig}
-            label={figLabel}
-            ratio={ratio}
-            tone={tone === "light" ? "light" : "dark"}
-          />
+          {image ?? (
+            <Placeholder
+              fig={fig}
+              label={figLabel}
+              ratio={ratio}
+              tone={tone === "light" ? "light" : "dark"}
+            />
+          )}
         </MaskImage>
       </div>
       <div
@@ -351,9 +356,10 @@ export const Statement = ({
   lines,
   note,
   tone = "light",
+  className,
   testid,
 }) => (
-  <Section tone={tone} testid={testid}>
+  <Section tone={tone} className={className} testid={testid}>
     <Eyebrow n={n} tone={tone}>
       {label}
     </Eyebrow>
@@ -376,7 +382,7 @@ export const IndexList = ({ items, tone = "dark" }) => (
     className={`border-t ${tone === "light" ? "border-[#05080B]/15" : "border-white/15"}`}
   >
     {items.map((it, i) => (
-      <FadeUp key={it.title} delay={i * 0.05}>
+      <FadeUp key={it.id ?? it.title} delay={i * 0.05}>
         <li
           className={`group grid grid-cols-12 items-baseline gap-4 border-b py-7 transition-colors duration-500 ${tone === "light" ? "border-[#05080B]/15 hover:bg-[#05080B] hover:text-white" : "border-white/15 hover:bg-[#0E1A24]"} sm:px-4`}
         >
@@ -396,25 +402,35 @@ export const IndexList = ({ items, tone = "dark" }) => (
 );
 
 export const Voices = ({
-  n = "05",
+  n = "",
   label = "Testimonials",
   source = "student",
   tone = "dark",
   count = 3,
+  testimonials,
+  className,
   testid = "voices",
 }) => {
   const [i, setI] = useState(0);
+  const total = testimonials?.length ?? count;
+  const active = testimonials?.[i];
+
+  if (total === 0) return null;
+
   return (
-    <Section tone={tone} testid={testid}>
-      <div className="flex items-end justify-between gap-6">
+    <Section tone={tone} className={className} testid={testid}>
+      <div className="voices-header flex items-end justify-between gap-6">
         <Eyebrow n={n} tone={tone}>
           {label}
         </Eyebrow>
-        <div className="flex gap-2">
-          {Array.from({ length: count }).map((_, k) => (
+        <div className="voices-controls flex gap-2">
+          {Array.from({ length: total }).map((_, k) => (
             <button
               key={k}
+              type="button"
               onClick={() => setI(k)}
+              aria-label={`Show testimonial ${k + 1}`}
+              aria-pressed={k === i}
               data-testid={`${testid}-dot-${k}`}
               className={`label h-11 min-w-11 border px-3 transition-colors duration-300 ${k === i ? "border-[#00B4F0] bg-[#00B4F0] text-[#05080B]" : "border-current/30 opacity-70 hover:opacity-100"}`}
             >
@@ -423,7 +439,7 @@ export const Voices = ({
           ))}
         </div>
       </div>
-      <div className="relative mt-14 min-h-[42vh]">
+      <div className="voices-content relative mt-14 min-h-[42vh]">
         <AnimatePresence initial={false}>
           <motion.blockquote
             key={i}
@@ -433,14 +449,16 @@ export const Voices = ({
             transition={{ duration: 0.7, ease: EASE }}
             className="top-0 w-full"
           >
-            <p className="display text-[9vw] leading-[0.95] lg:text-[5.4vw]">
-              <span className="text-[#00B4F0]">“</span>[Real {source}{" "}
-              testimonial {String(i + 1).padStart(2, "0")} — to be supplied and
-              approved.]<span className="text-[#00B4F0]">”</span>
+            <p className="voices-quote display text-[9vw] leading-[0.95] lg:text-[5.4vw]">
+              <span className="text-[#00B4F0]">“</span>
+              {active?.quote ??
+                `[Real ${source} testimonial ${String(i + 1).padStart(2, "0")} — to be supplied and approved.]`}
+              <span className="text-[#00B4F0]">”</span>
             </p>
-            <footer className="label mt-10 opacity-70">
-              — [Name], [
-              {source === "patient" ? "Patient, City" : "Batch / College"}]
+            <footer className="voices-attribution label mt-10 opacity-70">
+              —{" "}
+              {active?.attribution ??
+                `[Name], [${source === "patient" ? "Patient, City" : "Batch / College"}]`}
             </footer>
           </motion.blockquote>
         </AnimatePresence>

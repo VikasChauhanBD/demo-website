@@ -1,3 +1,58 @@
-.clinic-appointment-info-accent {
+.clinic-appointment-info > div {
+  padding-block: clamp(3rem, 9vw, 9rem);
+  overflow-wrap: anywhere;
+}
+
+.clinic-appointment-info-steps {
+  display: grid;
+  gap: 1px;
+  margin-top: clamp(1.5rem, 5vw, 3.5rem);
+  background-color: rgb(5 8 11 / 15%);
+}
+
+.clinic-appointment-info-step {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background-color: #fff;
+}
+
+.clinic-appointment-info-number {
   color: #00b4f0;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.clinic-appointment-info-title {
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.clinic-appointment-info-description {
+  margin-top: 0.75rem;
+  color: rgb(5 8 11 / 70%);
+  line-height: 1.5;
+}
+
+.clinic-appointment-info-details {
+  display: grid;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  font-size: 0.9375rem;
+  color: rgb(5 8 11 / 80%);
+}
+
+.clinic-appointment-info-details dt {
+  color: rgb(5 8 11 / 60%);
+}
+
+.clinic-appointment-info-details dd {
+  margin: 0.25rem 0 0;
+}
+
+@media (min-width: 768px) {
+  .clinic-appointment-info-steps,
+  .clinic-appointment-info-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

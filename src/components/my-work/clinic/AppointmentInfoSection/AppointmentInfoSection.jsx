@@ -1,52 +1,65 @@
 import { Eyebrow, FadeUp, Section } from "../../shared/WorkSections";
 import "./AppointmentInfoSection.css";
 
-const STEPS = [
-  [
-    "Reach out",
-    "Use the enquiry form or call the clinic to request a consultation.",
+const appointmentInfo = {
+  heading: "Appointment information",
+  steps: [
+    {
+      title: "Reach out",
+      description:
+        "Use the enquiry form or call the clinic to request a consultation.",
+    },
+    {
+      title: "Consult",
+      description:
+        "A first conversation focused on listening — history, imaging, expectations.",
+    },
+    {
+      title: "Decide together",
+      description:
+        "Transparent options, including when surgery is not the answer.",
+    },
   ],
-  [
-    "Consult",
-    "A first conversation focused on listening — history, imaging, expectations.",
+  details: [
+    { label: "Address", value: "[Clinic address]" },
+    { label: "Timings", value: "[Mon–Sat, 00:00–00:00]" },
+    { label: "Phone", value: "[+91 00000 00000]" },
   ],
-  [
-    "Decide together",
-    "Transparent options, including when surgery is not the answer.",
-  ],
-];
+};
 
 export function AppointmentInfoSection() {
   return (
-    <Section tone="light" testid="clinic-appointment-info">
-      <Eyebrow n="04" tone="light">
-        Appointment information
-      </Eyebrow>
-      <div className="mt-14 grid gap-px bg-[#05080B]/15 md:grid-cols-3">
-        {STEPS.map(([t, d], i) => (
-          <FadeUp key={t} delay={i * 0.08} className="bg-white p-8 lg:p-10">
-            <p className="display text-7xl clinic-appointment-info-accent">
-              0{i + 1}
+    <Section
+      tone="light"
+      className="clinic-appointment-info"
+      testid="clinic-appointment-info"
+    >
+      <Eyebrow tone="light">{appointmentInfo.heading}</Eyebrow>
+
+      <div className="clinic-appointment-info-steps">
+        {appointmentInfo.steps.map(({ title, description }, index) => (
+          <FadeUp
+            key={title}
+            delay={index * 0.08}
+            className="clinic-appointment-info-step"
+          >
+            <p className="display clinic-appointment-info-number">
+              {String(index + 1).padStart(2, "0")}
             </p>
-            <p className="mt-8 text-2xl font-medium tracking-tight">{t}</p>
-            <p className="mt-3 text-[#05080B]/70">{d}</p>
+            <p className="clinic-appointment-info-title">{title}</p>
+            <p className="clinic-appointment-info-description">{description}</p>
           </FadeUp>
         ))}
       </div>
-      <div className="mt-12 grid gap-6 text-[15px] text-[#05080B]/80 sm:grid-cols-3">
-        <p>
-          <span className="label block text-[#05080B]/60">Address</span>[Clinic
-          address]
-        </p>
-        <p>
-          <span className="label block text-[#05080B]/60">Timings</span>
-          [Mon–Sat, 00:00–00:00]
-        </p>
-        <p>
-          <span className="label block text-[#05080B]/60">Phone</span>[+91 00000
-          00000]
-        </p>
-      </div>
+
+      <dl className="clinic-appointment-info-details">
+        {appointmentInfo.details.map(({ label, value }) => (
+          <div key={label}>
+            <dt className="label">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }

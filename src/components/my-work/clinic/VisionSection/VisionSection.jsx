@@ -13,16 +13,22 @@ const visionCopy = {
 export function VisionSection() {
   return (
     <Statement
-      n="01"
       tone="light"
+      className="clinic-vision"
       label={visionCopy.label}
       note={visionCopy.note}
       lines={[
         visionCopy.firstLine,
-        <Fragment key="second-line">
-          {visionCopy.secondLine}{" "}
-          <span className="clinic-vision-accent">{visionCopy.highlightedText}</span>
-        </Fragment>,
+        visionCopy.highlightedText ? (
+          <Fragment key="second-line">
+            {visionCopy.secondLine}{" "}
+            <span className="clinic-vision-accent">
+              {visionCopy.highlightedText}
+            </span>
+          </Fragment>
+        ) : (
+          visionCopy.secondLine
+        ),
       ]}
     />
   );

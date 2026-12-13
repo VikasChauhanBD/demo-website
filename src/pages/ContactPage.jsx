@@ -157,7 +157,7 @@ export default function Contact() {
       <Section tone="dark" className="pt-16">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Eyebrow n="05">Contact</Eyebrow>
+            <Eyebrow>Contact</Eyebrow>
             <MaskLines
               onLoad
               as="h1"
